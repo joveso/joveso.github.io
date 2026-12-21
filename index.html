@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8dcbf0">
+  <meta name="description" content="JoveSo Portal — Your clear coastal gateway to global equity indices, Hong Kong &amp; A-share turnover, and minute-level K-line charts.">
+  <title>JoveSo · Coastal Horizon · Global Market Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/coastal-meadow-island.webp" type="image/webp">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="is-scenic">
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- 全屏固定风景背景层：浅蓝晴空 · 碧海 · 绿岛 · 阳光草地 -->
+  <div class="scenic-stage" aria-hidden="true">
+    <div class="scenic-backdrop"></div>
+    <div class="scenic-veil"></div>
+    <div class="sea-shimmer"></div>
+    <div class="breeze-layer">
+      <span class="breeze-mote m1"></span>
+      <span class="breeze-mote m2"></span>
+      <span class="breeze-mote m3"></span>
+      <span class="breeze-mote m4"></span>
+      <span class="breeze-mote m5"></span>
+      <span class="breeze-mote m6"></span>
+      <span class="breeze-mote m7"></span>
+    </div>
+  </div>
+
+  <!-- 赏景模式下显示的可拖动、可收起轻盈入口浮条 -->
+  <div class="scenic-dock" id="scenic-dock" role="region" aria-label="Scenic mode portal launcher" data-i18n-aria="scenicDockAria">
+    <button type="button" class="scenic-enter-btn" id="scenic-restore" aria-label="Enter portal interface" data-i18n-aria="scenicRestoreAria" title="Click to enter portal, or drag to reposition" data-i18n-title="scenicDragHint">
+      <span class="scenic-grip" aria-hidden="true">
+        <svg viewBox="0 0 12 16" width="10" height="14" fill="currentColor">
+          <circle cx="3.5" cy="4" r="1.2"/>
+          <circle cx="8.5" cy="4" r="1.2"/>
+          <circle cx="3.5" cy="8" r="1.2"/>
+          <circle cx="8.5" cy="8" r="1.2"/>
+          <circle cx="3.5" cy="12" r="1.2"/>
+          <circle cx="8.5" cy="12" r="1.2"/>
+        </svg>
+      </span>
+      <span data-i18n="scenicRestore">Enter Portal</span>
+    </button>
+    <span class="scenic-divider" aria-hidden="true"></span>
+    <button type="button" class="scenic-collapse-btn" id="scenic-collapse" aria-expanded="true" aria-label="Collapse Enter Portal button" title="Collapse for clearer view">&gt;&gt;</button>
+  </div>
+
+  <div class="portal-shell" id="portal-shell">
+    <!-- 顶部海玻璃悬浮导航栏 -->
+    <header class="topbar-wrap">
+      <div class="frame topbar">
+        <a class="brand" href="#home" aria-label="JoveSo Portal Home" data-i18n-aria="brandAria">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+              <defs>
+                <linearGradient id="jovesoSky" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38a6e8"/>
+                  <stop offset="55%" stop-color="#1d85c4"/>
+                  <stop offset="100%" stop-color="#2e9d68"/>
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="11" fill="url(#jovesoSky)"/>
+              <circle cx="24.5" cy="11.5" r="3.4" fill="#fff7dc" opacity=".95"/>
+              <path d="M5.5 23.5c3.8-2.4 7.4-2.4 11.2 0 3.7 2.3 7.5 2.3 13.8-1.4" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M7.5 27.8c3.6-1.9 7.1-1.9 10.6 0 3.4 1.8 6.8 1.8 10.4-.6" stroke="#d8f5ff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong lang="en">JoveSo</strong>
+            <small data-i18n="brandSub">Coastal Market Portal</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="mainNavAria">
+          <a href="#home" data-i18n="navHome">Horizon</a>
+          <a href="#directory" data-i18n="navDirectory">Directory</a>
+          <a href="#sessions" data-i18n="navSessions">World Clocks</a>
+          <a href="#overview" data-i18n="navOverview">Overview</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <!-- 中 / 英 / 日 / 韩 四语切换器 -->
+          <div class="lang-switcher" id="lang-switcher">
+            <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Select language" data-i18n-aria="langAria">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+              <span id="lang-current-label">EN</span>
+              <svg class="chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 6 4 4 4-4"/>
+              </svg>
+            </button>
+            <div class="lang-menu" id="lang-menu" role="menu" hidden>
+              <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh">
+                <span>简体中文</span>
+                <span class="lang-code">ZH</span>
+              </button>
+              <button type="button" class="lang-option is-active" role="menuitemradio" aria-checked="true" data-lang="en">
+                <span>English</span>
+                <span class="lang-code">EN</span>
+              </button>
+              <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="ja">
+                <span>日本語</span>
+                <span class="lang-code">JA</span>
+              </button>
+              <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="ko">
+                <span>한국어</span>
+                <span class="lang-code">KO</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="ghost-pill" id="scenic-toggle" aria-pressed="true" title="Hide cards to enjoy the island and meadow vista" data-i18n-title="scenicTitle">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17l5-5 4 4 5-6 4 7"/>
+              <circle cx="8.5" cy="7.5" r="1.8"/>
+            </svg>
+            <span data-i18n="scenicMode">Scenic</span>
+          </button>
+
+          <a class="cta-pill" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="visitTop">Visit JoveSo</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 首屏门户区：保留充足浅蓝天空与海岛视野 -->
+      <section class="hero frame" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <div class="sky-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="skyBadge">Clear Skies · Calm Global Market Clarity</span>
+          </div>
+
+          <h1 id="hero-title">
+            <span data-i18n="heroTitle1">Above the Sunlit Meadow</span>
+            <span class="title-accent" data-i18n="heroTitle2">Watch Global Markets Flow</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            JoveSo brings major Asian, European, and American equity indices, Hong Kong &amp; A-share market turnover, and minute K-lines together in one serene, distraction-free portal.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-ocean" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="heroPrimaryCta">Open JoveSo.com</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 15 15 5M7 5h8v8"/>
+              </svg>
+            </a>
+            <a class="btn-glass" href="#directory">
+              <span data-i18n="heroSecondaryCta">Explore Portal</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <!-- 快捷指数直达标签 -->
+          <div class="quick-chips" role="group" aria-label="Select market index preview" data-i18n-aria="quickChipsAria">
+            <span class="chips-label" data-i18n="chipsLabel">Preview</span>
+            <button type="button" class="market-chip is-active" data-market="hsi" aria-pressed="true">Hang Seng</button>
+            <button type="button" class="market-chip" data-market="sse" aria-pressed="false">SSE Composite</button>
+            <button type="button" class="market-chip" data-market="szse" aria-pressed="false">SZSE Component</button>
+            <button type="button" class="market-chip" data-market="n225" aria-pressed="false">Nikkei 225</button>
+            <button type="button" class="market-chip" data-market="spx" aria-pressed="false">S&amp;P 500</button>
+            <button type="button" class="market-chip" data-market="ftse" aria-pressed="false">FTSE 100</button>
+          </div>
+        </div>
+
+        <!-- 右侧海玻璃看板示意卡片 -->
+        <aside class="vista-card glass-panel reveal" style="--delay: 120ms" aria-label="Interactive dashboard feature preview" data-i18n-aria="vistaAria">
+          <div class="vista-head">
+            <div>
+              <p class="vista-kicker" id="vista-region">Hong Kong · HKEX</p>
+              <h2 class="vista-title" id="vista-name">Hang Seng <span lang="en">HSI</span></h2>
+            </div>
+
+            <div class="vista-tabs" role="tablist" aria-label="Switch preview view" data-i18n-aria="vistaTabsAria">
+              <button type="button" class="vista-tab is-active" role="tab" aria-selected="true" data-view="kline" data-i18n="tabKline">Trend</button>
+              <button type="button" class="vista-tab" role="tab" aria-selected="false" data-view="turnover" data-i18n="tabTurnover">Turnover</button>
+            </div>
+          </div>
+
+          <!-- 视图 1：分钟 K 线走势示意 -->
+          <div class="vista-stage" id="view-kline" role="tabpanel">
+            <div class="chart-stage" id="kline-stage" aria-hidden="true">
+              <svg class="trend-svg" viewBox="0 0 360 165" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="seaWaveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1993cf" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#37b279" stop-opacity="0.02"/>
+                  </linearGradient>
+                  <linearGradient id="seaWaveStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1785c4"/>
+                    <stop offset="55%" stop-color="#1fa2b8"/>
+                    <stop offset="100%" stop-color="#2f9f67"/>
+                  </linearGradient>
+                </defs>
+                <path id="trend-area" fill="url(#seaWaveFill)" d=""></path>
+                <path id="trend-line" fill="none" stroke="url(#seaWaveStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d=""></path>
+              </svg>
+              <div class="candles" id="candle-bars"></div>
+            </div>
+            <p class="vista-caption">
+              <span id="vista-note">Follow Hong Kong blue chips alongside half-day &amp; full-day turnover</span>
+              <span class="demo-tag" data-i18n="demoTag">Preview</span>
+            </p>
+          </div>
+
+          <!-- 视图 2：港股与 A 股半日 / 全日成交额维度示意 -->
+          <div class="vista-stage" id="view-turnover" role="tabpanel" hidden>
+            <div class="turnover-bars" aria-label="Turnover comparison schematic" data-i18n-aria="turnoverAria">
+              <div class="t-row">
+                <div class="t-meta">
+                  <strong data-i18n="turnoverHsiName">Hang Seng Index</strong>
+                  <span data-i18n="turnoverHsiSub">HK Main Board · Half / Full Day</span>
+                </div>
+                <div class="t-track">
+                  <span class="t-fill sky" style="--w: 68%"></span>
+                  <span class="t-half" style="--w: 36%"></span>
+                </div>
+              </div>
+              <div class="t-row">
+                <div class="t-meta">
+                  <strong data-i18n="turnoverSseName">SSE Composite</strong>
+                  <span data-i18n="turnoverSseSub">Shanghai · Half / Full Day</span>
+                </div>
+                <div class="t-track">
+                  <span class="t-fill sea" style="--w: 84%"></span>
+                  <span class="t-half" style="--w: 48%"></span>
+                </div>
+              </div>
+              <div class="t-row">
+                <div class="t-meta">
+                  <strong data-i18n="turnoverSzseName">SZSE Component</strong>
+                  <span data-i18n="turnoverSzseSub">Shenzhen · Half / Full Day</span>
+                </div>
+                <div class="t-track">
+                  <span class="t-fill meadow" style="--w: 92%"></span>
+                  <span class="t-half" style="--w: 52%"></span>
+                </div>
+              </div>
+            </div>
+            <p class="vista-caption">
+              <span data-i18n="turnoverCaption">Compare half-day and full-day turnover across HK and A-share markets</span>
+              <span class="demo-tag" data-i18n="demoDimTag">Schematic</span>
+            </p>
+          </div>
+
+          <dl class="vista-meta">
+            <div>
+              <dt data-i18n="metaDimLabel">Coverage</dt>
+              <dd id="vista-dim">Index · Half/Full Turnover · 1m K-Line</dd>
+            </div>
+            <div>
+              <dt data-i18n="metaHoursLabel">Regular Hours</dt>
+              <dd id="vista-hours">09:30 – 16:00 HKT</dd>
+            </div>
+            <div>
+              <dt data-i18n="metaPortalLabel">Main Site</dt>
+              <dd><a class="inline-go" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">JoveSo.com ↗</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- 留白风景带：让碧海、灯塔海岛与青草花坡自然呼吸 -->
+      <div class="horizon-spacer frame" aria-hidden="true">
+        <div class="horizon-pill">
+          <span data-i18n="horizonSky">Sky</span>
+          <i></i>
+          <span data-i18n="horizonIsland">Island</span>
+          <i></i>
+          <span data-i18n="horizonSea">Ocean</span>
+          <i></i>
+          <span data-i18n="horizonMeadow">Meadow</span>
+        </div>
+      </div>
+
+      <!-- 门户快捷入口（Bento 卡片阵列） -->
+      <section class="section frame" id="directory" aria-labelledby="directory-title">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-eyebrow">PORTAL DIRECTORY</p>
+            <h2 id="directory-title" data-i18n="dirTitle">Portal Directory</h2>
+          </div>
+          <p class="section-sub" data-i18n="dirSub">Step straight from the coastal horizon into JoveSo’s core market boards.</p>
+        </div>
+
+        <div class="bento-grid">
+          <a class="portal-card card-wide glass-panel reveal" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag" data-i18n="card1Tag">Global View</span>
+              <h3 data-i18n="card1Title">Global Equity Indices</h3>
+              <p data-i18n="card1Desc">Track major Asian, European, and US index levels, percentage moves, and update timestamps at a single glance.</p>
+            </div>
+            <span class="card-foot"><span data-i18n="card1Foot">Open Global Indices</span> <i aria-hidden="true">↗</i></span>
+          </a>
+
+          <a class="portal-card glass-panel reveal" style="--delay: 70ms" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon icon-meadow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19h16"/>
+                <rect x="6" y="10" width="3.2" height="9" rx="1"/>
+                <rect x="10.6" y="6" width="3.2" height="13" rx="1"/>
+                <rect x="15.2" y="12" width="3.2" height="7" rx="1"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag" data-i18n="card2Tag">Liquidity Tide</span>
+              <h3 data-i18n="card2Title">HK &amp; A-Share Turnover</h3>
+              <p data-i18n="card2Desc">Compare half-day and full-day turnover across Hang Seng, SSE Composite, and SZSE Component to gauge market energy.</p>
+            </div>
+            <span class="card-foot"><span data-i18n="card2Foot">View Turnover</span> <i aria-hidden="true">↗</i></span>
+          </a>
+
+          <a class="portal-card glass-panel reveal" style="--delay: 140ms" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon icon-sea" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 5v14M12 7v10M18 4v16"/>
+                <rect x="4.5" y="9" width="3" height="6" rx=".8" fill="currentColor" fill-opacity=".22"/>
+                <rect x="10.5" y="10" width="3" height="4.5" rx=".8" fill="currentColor" fill-opacity=".22"/>
+                <rect x="16.5" y="7" width="3" height="7" rx=".8" fill="currentColor" fill-opacity=".22"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag" data-i18n="card3Tag">Intraday Rhythm</span>
+              <h3 data-i18n="card3Title">Minute-Level K-Lines</h3>
+              <p data-i18n="card3Desc">Read crisp intraday candlestick patterns and key turning points across leading global benchmarks.</p>
+            </div>
+            <span class="card-foot"><span data-i18n="card3Foot">Browse Minute K-Lines</span> <i aria-hidden="true">↗</i></span>
+          </a>
+
+          <a class="portal-card card-wide glass-panel reveal" style="--delay: 210ms" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon icon-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3M12 18v3M4.9 6.3l2.1 2.1M17 15.6l2.1 2.1M3 12h3M18 12h3M4.9 17.7l2.1-2.1M17 8.4l2.1-2.1"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag" data-i18n="card4Tag">Calm Focus</span>
+              <h3 data-i18n="card4Title">Clutter-Free Observation</h3>
+              <p data-i18n="card4Desc">A light, serene interface designed for focused market study, cross-session tracking, and everyday research.</p>
+            </div>
+            <span class="card-foot"><span data-i18n="card4Foot">Visit JoveSo Main Site</span> <i aria-hidden="true">↗</i></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 全球交易时段实时晴雨表（本地时钟实时计算，零外部依赖） -->
+      <section class="section frame" id="sessions" aria-labelledby="sessions-title">
+        <div class="sessions-panel glass-panel reveal">
+          <div class="sessions-top">
+            <div>
+              <p class="section-eyebrow">GLOBAL MARKET CLOCK</p>
+              <h2 id="sessions-title" data-i18n="sessionsTitle">Global Market Sessions</h2>
+            </div>
+            <div class="local-clock" aria-live="polite">
+              <span data-i18n="localTimeLabel">Your Local Time</span>
+              <strong id="user-local-clock">--:--:--</strong>
+            </div>
+          </div>
+
+          <div class="clock-grid" id="clock-grid">
+            <article class="clock-item" data-tz="Asia/Shanghai" data-market-id="cn">
+              <div class="clock-head">
+                <strong data-i18n="cityCn">Shanghai / Shenzhen</strong>
+                <span class="status-pill">...</span>
+              </div>
+              <p class="clock-time">--:--</p>
+              <p class="clock-desc" data-i18n="cityCnDesc">SSE · SZSE · 09:30–11:30 / 13:00–15:00</p>
+            </article>
+
+            <article class="clock-item" data-tz="Asia/Hong_Kong" data-market-id="hk">
+              <div class="clock-head">
+                <strong data-i18n="cityHk">Hong Kong</strong>
+                <span class="status-pill">...</span>
+              </div>
+              <p class="clock-time">--:--</p>
+              <p class="clock-desc" data-i18n="cityHkDesc">Hang Seng · 09:30–12:00 / 13:00–16:00</p>
+            </article>
+
+            <article class="clock-item" data-tz="Asia/Tokyo" data-market-id="jp">
+              <div class="clock-head">
+                <strong data-i18n="cityJp">Tokyo</strong>
+                <span class="status-pill">...</span>
+              </div>
+              <p class="clock-time">--:--</p>
+              <p class="clock-desc" data-i18n="cityJpDesc">Nikkei 225 · 09:00–11:30 / 12:30–15:30</p>
+            </article>
+
+            <article class="clock-item" data-tz="Europe/London" data-market-id="uk">
+              <div class="clock-head">
+                <strong data-i18n="cityUk">London</strong>
+                <span class="status-pill">...</span>
+              </div>
+              <p class="clock-time">--:--</p>
+              <p class="clock-desc" data-i18n="cityUkDesc">FTSE 100 · 08:00–16:30</p>
+            </article>
+
+            <article class="clock-item" data-tz="America/New_York" data-market-id="us">
+              <div class="clock-head">
+                <strong data-i18n="cityUs">New York</strong>
+                <span class="status-pill">...</span>
+              </div>
+              <p class="clock-time">--:--</p>
+              <p class="clock-desc" data-i18n="cityUsDesc">S&amp;P 500 · Nasdaq · 09:30–16:00</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 看板概览与收尾海岛登岛号召 -->
+      <section class="section frame" id="overview" aria-labelledby="overview-title">
+        <div class="island-banner glass-panel reveal">
+          <div class="banner-copy">
+            <p class="section-eyebrow">JOVESO HORIZON</p>
+            <h2 id="overview-title" data-i18n="bannerTitle">Step onto the Island, Survey the World</h2>
+            <p data-i18n="bannerDesc">
+              From sunrise sessions in Asia-Pacific to evening currents in Europe and New York, JoveSo keeps your market horizon calm and clear.
+            </p>
+          </div>
+
+          <div class="banner-actions">
+            <a class="btn-ocean" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="bannerPrimary">Go to JoveSo.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn-glass" href="#home" data-i18n="bannerTop">Back to Top ↑</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部海草绿调半透明页脚 -->
+    <footer class="site-footer-wrap">
+      <div class="frame site-footer glass-footer">
+        <div class="footer-brand">
+          <strong lang="en">JoveSo</strong>
+          <span data-i18n="footerSub">Global Market Index Portal</span>
+        </div>
+        <p class="footer-disclaimer" data-i18n="footerDisclaimer">
+          Main site quotes may be delayed. Charts and session indicators on this portal are illustrative only for study and research, not investment advice.
+        </p>
+        <a class="footer-link" href="https://joveso.com/" target="_blank" rel="noopener noreferrer">joveso.com ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const i18n = {
+        zh: {
+          htmlLang: 'zh-CN',
+          shortLabel: '中文',
+          pageTitle: 'JoveSo · 澄海晴洲 · 全球市场门户',
+          metaDesc: 'JoveSo 澄海晴洲门户 —— 一站直达全球主要股指、港股与 A 股成交额及分钟级 K 线看板。',
+          skipLink: '跳至主要内容',
+          scenicDockAria: '全景模式快捷入口',
+          scenicRestore: '进入门户',
+          scenicRestoreAria: '进入门户界面',
+          scenicDragHint: '点击进入门户，按住可拖动位置',
+          scenicCollapseAria: '收起进入门户按钮',
+          scenicExpandAria: '展开进入门户按钮',
+          scenicCollapseTitle: '收起以减少遮挡',
+          scenicExpandTitle: '展开进入门户',
+          brandAria: 'JoveSo 门户首页',
+          brandSub: '晴空海岛 · 市场门户',
+          mainNavAria: '主导航',
+          navHome: '晴空主页',
+          navDirectory: '门户入口',
+          navSessions: '全球时区',
+          navOverview: '看板视窗',
+          langAria: '切换语言',
+          scenicMode: '赏景模式',
+          scenicTitle: '隐藏界面卡片，沉浸欣赏海岛草地风景',
+          visitTop: '访问 JoveSo',
+          skyBadge: '碧海晴空 · 澄明全球市场视野',
+          heroTitle1: '于海风草岸之上',
+          heroTitle2: '静观全球股指脉动',
+          heroLead: 'JoveSo 将亚洲、欧洲与美洲主要股指、港股与 A 股成交额、以及分钟级 K 线汇聚于一处澄澈视窗。告别喧嚣与杂乱，以海岛般的平静视角洞察市场节奏。',
+          heroPrimaryCta: '进入 JoveSo.com 主站',
+          heroSecondaryCta: '浏览门户导航',
+          quickChipsAria: '切换预览的市场指数',
+          chipsLabel: '视窗速览',
+          vistaAria: '看板功能交互示意',
+          vistaTabsAria: '示意视图切换',
+          tabKline: '走势示意',
+          tabTurnover: '成交额',
+          demoTag: '功能示意',
+          demoDimTag: '维度示意',
+          turnoverAria: '成交额维度对比示意',
+          turnoverHsiName: '恒生指数',
+          turnoverHsiSub: '港股主板 · 半日 / 全日',
+          turnoverSseName: '上证指数',
+          turnoverSseSub: '沪市成交 · 半日 / 全日',
+          turnoverSzseName: '深证成指',
+          turnoverSzseSub: '深市成交 · 半日 / 全日',
+          turnoverCaption: '横向比较港股与 A 股的半日与全日成交活跃度',
+          metaDimLabel: '核心维度',
+          metaHoursLabel: '常规时段',
+          metaPortalLabel: '主站入口',
+          horizonSky: '晴空',
+          horizonIsland: '海岛',
+          horizonSea: '碧海',
+          horizonMeadow: '草地',
+          dirTitle: '门户快捷入口',
+          dirSub: '从清风草岸出发，一键直达 JoveSo 的核心行情与观察板块。',
+          card1Tag: '全球视野',
+          card1Title: '全球主要股指看板',
+          card1Desc: '一站浏览亚洲、欧洲与美洲核心股指点位、涨跌幅与最新更新时间，轻松掌握跨时区市场风向。',
+          card1Foot: '打开全球指数',
+          card2Tag: '资金潮汐',
+          card2Title: '港股与 A 股成交额',
+          card2Desc: '直观对比恒生指数、上证指数与深证成指的半日和全日成交额，洞察量能起伏。',
+          card2Foot: '查看成交额',
+          card3Tag: '盘中韵律',
+          card3Title: '分钟级 K 线视图',
+          card3Desc: '以精细的分钟 K 线还原主要股指盘中走势，捕捉关键转折与日内结构。',
+          card3Foot: '进入分钟 K 线',
+          card4Tag: '轻量专注',
+          card4Title: '澄澈无干扰的观察体验',
+          card4Desc: '化繁为简的界面布局，聚焦核心指数与量能变化，适合日常学习、数据追踪与跨市场研究。',
+          card4Foot: '访问 JoveSo 主站',
+          sessionsTitle: '全球交易时段晴雨表',
+          localTimeLabel: '当前本地时间',
+          cityCn: '上海 / 深圳',
+          cityCnDesc: '上证指数 · 深证成指 · 09:30–11:30 / 13:00–15:00',
+          cityHk: '中国香港',
+          cityHkDesc: '恒生指数 · 09:30–12:00 / 13:00–16:00',
+          cityJp: '东京',
+          cityJpDesc: '日经 225 · 09:00–11:30 / 12:30–15:30',
+          cityUk: '伦敦',
+          cityUkDesc: '富时 100 · 08:00–16:30',
+          cityUs: '纽约',
+          cityUsDesc: '标普 500 · 纳斯达克 · 09:30–16:00',
+          statusOpen: '交易中',
+          statusLunch: '午间休市',
+          statusClosed: '已休市',
+          bannerTitle: '登临晴空海岛，俯瞰全球市场',
+          bannerDesc: '无论是在晨光初照的亚太开盘时刻，还是海风轻拂的欧美夜盘阶段，JoveSo 始终为你保留一方明朗、轻盈的数据观察窗。',
+          bannerPrimary: '立即前往 JoveSo.com',
+          bannerTop: '回到顶部 ↑',
+          footerSub: '全球市场指数门户',
+          footerDisclaimer: '主站行情数据可能存在延迟；本门户页面的图表与交易时段状态仅供功能示意、学习与研究参考，不构成任何投资建议。',
+          markets: {
+            hsi: { name: '恒生指数', region: '中国香港 · HKEX', hours: '09:30 – 16:00 HKT', dim: '点位 · 半日/全日成交额 · 分钟 K 线', note: '追踪港股蓝筹核心表现与半日/全日成交额变化' },
+            sse: { name: '上证指数', region: '中国上海 · 上交所', hours: '09:30 – 15:00 CST', dim: '点位 · 沪市成交额 · 分钟 K 线', note: '呈现沪市综合走势与半日/全日量能节奏' },
+            szse: { name: '深证成指', region: '中国深圳 · 深交所', hours: '09:30 – 15:00 CST', dim: '点位 · 深市成交额 · 分钟 K 线', note: '观察深市成长与科技权重板块的盘中波段' },
+            n225: { name: '日经 225', region: '日本东京 · TSE', hours: '09:00 – 15:30 JST', dim: '亚太风向 · 点位 · 分钟 K 线', note: '率先开启亚太交易时段，反映东亚市场风险偏好' },
+            spx: { name: '标普 500', region: '美国纽约 · NYSE', hours: '09:30 – 16:00 EST', dim: '全球基准 · 点位 · 分钟 K 线', note: '覆盖美股核心 500 强，洞察跨洋资金定价锚点' },
+            ftse: { name: '富时 100', region: '英国伦敦 · LSE', hours: '08:00 – 16:30 GMT', dim: '欧洲窗口 · 点位 · 分钟 K 线', note: '衔接亚太收盘与美股开盘的欧洲核心股指窗口' }
+          }
+        },
+        en: {
+          htmlLang: 'en',
+          shortLabel: 'EN',
+          pageTitle: 'JoveSo · Coastal Horizon · Global Market Portal',
+          metaDesc: 'JoveSo Portal — Your clear coastal gateway to global equity indices, Hong Kong & A-share turnover, and minute-level K-line charts.',
+          skipLink: 'Skip to main content',
+          scenicDockAria: 'Scenic mode portal launcher',
+          scenicRestore: 'Enter Portal',
+          scenicRestoreAria: 'Enter portal interface',
+          scenicDragHint: 'Click to enter portal, or drag to reposition',
+          scenicCollapseAria: 'Collapse Enter Portal button',
+          scenicExpandAria: 'Expand Enter Portal button',
+          scenicCollapseTitle: 'Collapse for clearer view',
+          scenicExpandTitle: 'Expand Enter Portal',
+          brandAria: 'JoveSo Portal Home',
+          brandSub: 'Coastal Market Portal',
+          mainNavAria: 'Primary navigation',
+          navHome: 'Horizon',
+          navDirectory: 'Directory',
+          navSessions: 'World Clocks',
+          navOverview: 'Overview',
+          langAria: 'Select language',
+          scenicMode: 'Scenic',
+          scenicTitle: 'Hide cards to enjoy the island and meadow vista',
+          visitTop: 'Visit JoveSo',
+          skyBadge: 'Clear Skies · Calm Global Market Clarity',
+          heroTitle1: 'Above the Sunlit Meadow',
+          heroTitle2: 'Watch Global Markets Flow',
+          heroLead: 'JoveSo brings major Asian, European, and American equity indices, Hong Kong & A-share market turnover, and minute K-lines together in one serene, distraction-free portal.',
+          heroPrimaryCta: 'Open JoveSo.com',
+          heroSecondaryCta: 'Explore Portal',
+          quickChipsAria: 'Select market index preview',
+          chipsLabel: 'Preview',
+          vistaAria: 'Interactive dashboard feature preview',
+          vistaTabsAria: 'Switch preview view',
+          tabKline: 'Trend',
+          tabTurnover: 'Turnover',
+          demoTag: 'Preview',
+          demoDimTag: 'Schematic',
+          turnoverAria: 'Turnover comparison schematic',
+          turnoverHsiName: 'Hang Seng Index',
+          turnoverHsiSub: 'HK Main Board · Half / Full Day',
+          turnoverSseName: 'SSE Composite',
+          turnoverSseSub: 'Shanghai · Half / Full Day',
+          turnoverSzseName: 'SZSE Component',
+          turnoverSzseSub: 'Shenzhen · Half / Full Day',
+          turnoverCaption: 'Compare half-day and full-day turnover across HK and A-share markets',
+          metaDimLabel: 'Coverage',
+          metaHoursLabel: 'Regular Hours',
+          metaPortalLabel: 'Main Site',
+          horizonSky: 'Sky',
+          horizonIsland: 'Island',
+          horizonSea: 'Ocean',
+          horizonMeadow: 'Meadow',
+          dirTitle: 'Portal Directory',
+          dirSub: 'Step straight from the coastal horizon into JoveSo’s core market boards.',
+          card1Tag: 'Global View',
+          card1Title: 'Global Equity Indices',
+          card1Desc: 'Track major Asian, European, and US index levels, percentage moves, and update timestamps at a single glance.',
+          card1Foot: 'Open Global Indices',
+          card2Tag: 'Liquidity Tide',
+          card2Title: 'HK & A-Share Turnover',
+          card2Desc: 'Compare half-day and full-day turnover across Hang Seng, SSE Composite, and SZSE Component to gauge market energy.',
+          card2Foot: 'View Turnover',
+          card3Tag: 'Intraday Rhythm',
+          card3Title: 'Minute-Level K-Lines',
+          card3Desc: 'Read crisp intraday candlestick patterns and key turning points across leading global benchmarks.',
+          card3Foot: 'Browse Minute K-Lines',
+          card4Tag: 'Calm Focus',
+          card4Title: 'Clutter-Free Observation',
+          card4Desc: 'A light, serene interface designed for focused market study, cross-session tracking, and everyday research.',
+          card4Foot: 'Visit JoveSo Main Site',
+          sessionsTitle: 'Global Market Sessions',
+          localTimeLabel: 'Your Local Time',
+          cityCn: 'Shanghai / Shenzhen',
+          cityCnDesc: 'SSE · SZSE · 09:30–11:30 / 13:00–15:00',
+          cityHk: 'Hong Kong',
+          cityHkDesc: 'Hang Seng · 09:30–12:00 / 13:00–16:00',
+          cityJp: 'Tokyo',
+          cityJpDesc: 'Nikkei 225 · 09:00–11:30 / 12:30–15:30',
+          cityUk: 'London',
+          cityUkDesc: 'FTSE 100 · 08:00–16:30',
+          cityUs: 'New York',
+          cityUsDesc: 'S&P 500 · Nasdaq · 09:30–16:00',
+          statusOpen: 'Open',
+          statusLunch: 'Midday Break',
+          statusClosed: 'Closed',
+          bannerTitle: 'Step onto the Island, Survey the World',
+          bannerDesc: 'From sunrise sessions in Asia-Pacific to evening currents in Europe and New York, JoveSo keeps your market horizon calm and clear.',
+          bannerPrimary: 'Go to JoveSo.com',
+          bannerTop: 'Back to Top ↑',
+          footerSub: 'Global Market Index Portal',
+          footerDisclaimer: 'Main site quotes may be delayed. Charts and session indicators on this portal are illustrative only for study and research, not investment advice.',
+          markets: {
+            hsi: { name: 'Hang Seng', region: 'Hong Kong · HKEX', hours: '09:30 – 16:00 HKT', dim: 'Index · Half/Full Turnover · 1m K-Line', note: 'Follow Hong Kong blue chips alongside half-day & full-day turnover' },
+            sse: { name: 'SSE Composite', region: 'Shanghai · SSE', hours: '09:30 – 15:00 CST', dim: 'Index · Shanghai Turnover · 1m K-Line', note: 'Observe Shanghai composite momentum and intraday volume cadence' },
+            szse: { name: 'SZSE Component', region: 'Shenzhen · SZSE', hours: '09:30 – 15:00 CST', dim: 'Index · Shenzhen Turnover · 1m K-Line', note: 'Track Shenzhen growth and technology benchmarks across the session' },
+            n225: { name: 'Nikkei 225', region: 'Tokyo · TSE', hours: '09:00 – 15:30 JST', dim: 'APAC Pulse · Index · 1m K-Line', note: 'Opens the Asia-Pacific trading day and signals regional risk tone' },
+            spx: { name: 'S&P 500', region: 'New York · NYSE', hours: '09:30 – 16:00 EST', dim: 'Global Benchmark · Index · 1m K-Line', note: 'Covers 500 leading US equities as a global cross-asset anchor' },
+            ftse: { name: 'FTSE 100', region: 'London · LSE', hours: '08:00 – 16:30 GMT', dim: 'Europe Window · Index · 1m K-Line', note: 'Bridges Asia-Pacific close and New York open across European markets' }
+          }
+        },
+        ja: {
+          htmlLang: 'ja',
+          shortLabel: '日本語',
+          pageTitle: 'JoveSo · 晴空アイランド · 世界の市場ポータル',
+          metaDesc: 'JoveSo ポータル — アジア・欧州・米国の主要株価指数、香港・A株の売買代金、分足ローソク足を澄み渡る視界で一覧。',
+          skipLink: 'メインコンテンツへスキップ',
+          scenicDockAria: '景色モードのポータル入口',
+          scenicRestore: 'ポータルへ入る',
+          scenicRestoreAria: 'ポータル画面に入る',
+          scenicDragHint: 'クリックでポータルへ、ドラッグで移動できます',
+          scenicCollapseAria: 'ボタンを折りたたむ',
+          scenicExpandAria: 'ボタンを展開する',
+          scenicCollapseTitle: '折りたたんで全景を広く表示',
+          scenicExpandTitle: 'ポータル入口を展開',
+          brandAria: 'JoveSo ポータルホーム',
+          brandSub: '晴空アイランド・市場ポータル',
+          mainNavAria: 'メインナビゲーション',
+          navHome: 'ホーム',
+          navDirectory: 'ポータル入口',
+          navSessions: '世界の取引時間',
+          navOverview: '概要',
+          langAria: '言語を切り替え',
+          scenicMode: '景色モード',
+          scenicTitle: 'カードを隠して海島と草原の風景を楽しむ',
+          visitTop: 'JoveSo へ',
+          skyBadge: '碧い海と青空・澄み渡る世界市場の視界',
+          heroTitle1: '海風そよぐ草原から',
+          heroTitle2: '世界の株価脈動を静かに望む',
+          heroLead: 'JoveSo はアジア・欧州・米国の主要株価指数、香港株・中国A株の売買代金、分足ローソク足をひとつの澄んだ画面に集約。雑音を離れ、穏やかな視点で相場の流れを捉えます。',
+          heroPrimaryCta: 'JoveSo.com 本サイトへ',
+          heroSecondaryCta: 'ポータル案内を見る',
+          quickChipsAria: 'プレビューする株価指数を選択',
+          chipsLabel: 'クイック切替',
+          vistaAria: 'ダッシュボード機能プレビュー',
+          vistaTabsAria: '表示切替',
+          tabKline: 'チャート例',
+          tabTurnover: '売買代金',
+          demoTag: '機能イメージ',
+          demoDimTag: '比較イメージ',
+          turnoverAria: '売買代金比較イメージ',
+          turnoverHsiName: 'ハンセン指数',
+          turnoverHsiSub: '香港メインボード・半日 / 全日',
+          turnoverSseName: '上海総合指数',
+          turnoverSseSub: '上海市場・半日 / 全日',
+          turnoverSzseName: '深セン成分指数',
+          turnoverSzseSub: '深セン市場・半日 / 全日',
+          turnoverCaption: '香港株と中国A株の半日・全日売買代金の活況度を一覧比較',
+          metaDimLabel: '主な指標',
+          metaHoursLabel: '通常取引時間',
+          metaPortalLabel: '本サイト',
+          horizonSky: '青空',
+          horizonIsland: '海島',
+          horizonSea: '碧海',
+          horizonMeadow: '草原',
+          dirTitle: 'ポータル・クイック入口',
+          dirSub: '爽やかな海辺の視界から、JoveSo の主要マーケット機能へダイレクトにアクセス。',
+          card1Tag: 'グローバル視野',
+          card1Title: '世界主要株価指数ボード',
+          card1Desc: 'アジア・欧州・米国の代表指数の水準、騰落率、更新時刻をひと目で確認し、世界の流れを把握できます。',
+          card1Foot: '世界指数を開く',
+          card2Tag: '資金の潮流',
+          card2Title: '香港株・A株 売買代金',
+          card2Desc: 'ハンセン指数・上海総合・深セン成分の半日および全日売買代金を並べて比較し、商いの強弱を捉えます。',
+          card2Foot: '売買代金を見る',
+          card3Tag: '日中リズム',
+          card3Title: '分足ローソク足ビュー',
+          card3Desc: 'きめ細かな分足チャートで主要指数の日中推移と転換点をクリアに確認できます。',
+          card3Foot: '分足チャートへ',
+          card4Tag: '軽快な集中',
+          card4Title: '静かで澄んだ観察体験',
+          card4Desc: '余計なノイズを省いた軽快なデザインで、日々の学習・データ追跡・クロスマーケット研究に最適です。',
+          card4Foot: 'JoveSo 本サイトへ',
+          sessionsTitle: '世界マーケット取引時間ウォッチ',
+          localTimeLabel: '現在地の時刻',
+          cityCn: '上海 / 深セン',
+          cityCnDesc: '上海総合・深セン成分・09:30–11:30 / 13:00–15:00',
+          cityHk: '香港',
+          cityHkDesc: 'ハンセン指数・09:30–12:00 / 13:00–16:00',
+          cityJp: '東京',
+          cityJpDesc: '日経 225・09:00–11:30 / 12:30–15:30',
+          cityUk: 'ロンドン',
+          cityUkDesc: 'FTSE 100・08:00–16:30',
+          cityUs: 'ニューヨーク',
+          cityUsDesc: 'S&P 500・ナスダック・09:30–16:00',
+          statusOpen: '取引中',
+          statusLunch: '昼休み',
+          statusClosed: '休場',
+          bannerTitle: '晴空の海島から、世界の市場を見渡す',
+          bannerDesc: '朝の東京・アジア市場の寄り付きから欧米の夜間セッションまで、JoveSo はいつでも澄み切った観察窓をお届けします。',
+          bannerPrimary: '今すぐ JoveSo.com へ',
+          bannerTop: 'トップへ戻る ↑',
+          footerSub: '世界株価指数ポータル',
+          footerDisclaimer: '本サイトの相場データは遅延する場合があります。本ページのチャートおよび取引時間表示は機能イメージ・学習研究用であり、投資助言ではありません。',
+          markets: {
+            hsi: { name: 'ハンセン指数', region: '香港・HKEX', hours: '09:30 – 16:00 HKT', dim: '指数・半日/全日売買代金・分足', note: '香港主要銘柄の値動きと半日・全日売買代金の推移を確認' },
+            sse: { name: '上海総合', region: '中国上海・SSE', hours: '09:30 – 15:00 CST', dim: '指数・上海売買代金・分足', note: '上海市場全体の流れと半日・全日出来高リズムを把握' },
+            szse: { name: '深セン成分', region: '中国深セン・SZSE', hours: '09:30 – 15:00 CST', dim: '指数・深セン売買代金・分足', note: '成長株・テック銘柄中心の深セン市場の日中波動を観察' },
+            n225: { name: '日経 225', region: '日本東京・TSE', hours: '09:00 – 15:30 JST', dim: 'アジア先行・指数・分足', note: 'アジア市場の先陣を切って東アジアのリスク選好を映し出す' },
+            spx: { name: 'S&P 500', region: '米国NY・NYSE', hours: '09:30 – 16:00 EST', dim: '世界指標・指数・分足', note: '米国主要500社を網羅するグローバル相場の基準点' },
+            ftse: { name: 'FTSE 100', region: '英国ロンドン・LSE', hours: '08:00 – 16:30 GMT', dim: '欧州窓口・指数・分足', note: 'アジア引けと米国寄り付きをつなぐ欧州主要ベンチマーク' }
+          }
+        },
+        ko: {
+          htmlLang: 'ko',
+          shortLabel: '한국어',
+          pageTitle: 'JoveSo · 맑은 바다 섬 · 글로벌 마켓 포털',
+          metaDesc: 'JoveSo 포털 — 아시아·유럽·미주 주요 주가지수, 홍콩 및 중국 A주 거래대금, 분봉 K선 차트를 맑고 한눈에 확인하세요.',
+          skipLink: '본문으로 건너뛰기',
+          scenicDockAria: '풍경 모드 포털 바로가기',
+          scenicRestore: '포털 들어가기',
+          scenicRestoreAria: '포털 화면으로 들어가기',
+          scenicDragHint: '클릭하여 포털로 이동하거나 드래그하여 위치 이동',
+          scenicCollapseAria: '포털 들어가기 버튼 접기',
+          scenicExpandAria: '포털 들어가기 버튼 펼치기',
+          scenicCollapseTitle: '접어서 파노라마 풍경 넓게 보기',
+          scenicExpandTitle: '포털 들어가기 펼치기',
+          brandAria: 'JoveSo 포털 홈',
+          brandSub: '맑은 바다·글로벌 마켓 포털',
+          mainNavAria: '주요 내비게이션',
+          navHome: '홈',
+          navDirectory: '포털 바로가기',
+          navSessions: '글로벌 장 시간',
+          navOverview: '둘러보기',
+          langAria: '언어 선택',
+          scenicMode: '풍경 모드',
+          scenicTitle: '카드를 숨기고 바다와 섬, 초원 풍경 감상하기',
+          visitTop: 'JoveSo 방문',
+          skyBadge: '푸른 바다와 맑은 하늘 · 명료한 글로벌 시장 시야',
+          heroTitle1: '바닷바람 부는 초원 위에서',
+          heroTitle2: '글로벌 증시의 맥동을 바라보다',
+          heroLead: 'JoveSo는 아시아·유럽·미주 주요 주가지수, 홍콩 및 중국 A주 거래대금, 분봉 차트를 하나의 맑고 정돈된 창에 담았습니다. 복잡함에서 벗어나 차분한 시선으로 시장의 흐름을 읽어보세요.',
+          heroPrimaryCta: 'JoveSo.com 바로가기',
+          heroSecondaryCta: '포털 메뉴 둘러보기',
+          quickChipsAria: '미리보기 시장 지수 선택',
+          chipsLabel: '빠른 보기',
+          vistaAria: '대시보드 기능 인터랙티브 미리보기',
+          vistaTabsAria: '미리보기 탭 전환',
+          tabKline: '흐름 예시',
+          tabTurnover: '거래대금',
+          demoTag: '기능 예시',
+          demoDimTag: '비교 예시',
+          turnoverAria: '거래대금 비교 예시',
+          turnoverHsiName: '항셍 지수',
+          turnoverHsiSub: '홍콩 메인보드 · 오전 / 종일',
+          turnoverSseName: '상하이 종합',
+          turnoverSseSub: '상하이 시장 · 오전 / 종일',
+          turnoverSzseName: '선전 성분',
+          turnoverSzseSub: '선전 시장 · 오전 / 종일',
+          turnoverCaption: '홍콩 및 중국 A주의 오전·종일 거래대금 활력을 한눈에 비교',
+          metaDimLabel: '핵심 지표',
+          metaHoursLabel: '정규 거래시간',
+          metaPortalLabel: '메인 사이트',
+          horizonSky: '맑은 하늘',
+          horizonIsland: '섬',
+          horizonSea: '푸른 바다',
+          horizonMeadow: '초원',
+          dirTitle: '포털 빠른 진입',
+          dirSub: '상쾌한 해안 초원에서 JoveSo의 핵심 시세 및 분석 보드로 바로 이동하세요.',
+          card1Tag: '글로벌 시야',
+          card1Title: '글로벌 주요 주가지수 보드',
+          card1Desc: '아시아·유럽·미주 핵심 지수의 현재 수준, 등락률, 업데이트 시각을 한눈에 확인하고 시장 방향을 파악하세요.',
+          card1Foot: '글로벌 지수 열기',
+          card2Tag: '자금 흐름',
+          card2Title: '홍콩·A주 거래대금',
+          card2Desc: '항셍 지수, 상하이 종합, 선전 성분 지수의 오전 및 종일 거래대금을 비교해 유동성 변화를 읽어냅니다.',
+          card2Foot: '거래대금 보기',
+          card3Tag: '장중 리듬',
+          card3Title: '분봉 K선 차트 뷰',
+          card3Desc: '섬세한 분봉 차트로 주요 주가지수의 장중 흐름과 전환 구간을 선명하게 확인할 수 있습니다.',
+          card3Foot: '분봉 차트 보기',
+          card4Tag: '가벼운 몰입',
+          card4Title: '방해 없는 맑은 관찰 경험',
+          card4Desc: '불필요한 요소를 덜어낸 깔끔한 화면으로 일상적인 학습, 데이터 추적, 글로벌 시장 리서치에 최적화되어 있습니다.',
+          card4Foot: 'JoveSo 메인 방문',
+          sessionsTitle: '글로벌 증시 거래시간 현황',
+          localTimeLabel: '현재 현지 시각',
+          cityCn: '상하이 / 선전',
+          cityCnDesc: '상하이 종합 · 선전 성분 · 09:30–11:30 / 13:00–15:00',
+          cityHk: '홍콩',
+          cityHkDesc: '항셍 지수 · 09:30–12:00 / 13:00–16:00',
+          cityJp: '도쿄',
+          cityJpDesc: '니케이 225 · 09:00–11:30 / 12:30–15:30',
+          cityUk: '런던',
+          cityUkDesc: 'FTSE 100 · 08:00–16:30',
+          cityUs: '뉴욕',
+          cityUsDesc: 'S&P 500 · 나스닥 · 09:30–16:00',
+          statusOpen: '장중',
+          statusLunch: '점심 휴장',
+          statusClosed: '장 마감',
+          bannerTitle: '맑은 섬에 올라 글로벌 시장을 조망하세요',
+          bannerDesc: '아시아의 이른 개장부터 유럽과 뉴욕의 저녁 세션까지, JoveSo가 언제나 맑고 편안한 데이터 창을 지켜드립니다.',
+          bannerPrimary: '지금 JoveSo.com 방문',
+          bannerTop: '맨 위로 ↑',
+          footerSub: '글로벌 주가지수 포털',
+          footerDisclaimer: '메인 사이트의 시세 데이터는 지연될 수 있으며, 본 포털의 차트와 장 시간 표시는 기능 예시 및 학습·연구 참고용으로 투자 권유가 아닙니다.',
+          markets: {
+            hsi: { name: '항셍 지수', region: '홍콩 · HKEX', hours: '09:30 – 16:00 HKT', dim: '지수 · 오전/종일 거래대금 · 분봉', note: '홍콩 대표 우량주 흐름과 오전·종일 거래대금 변화를 함께 확인' },
+            sse: { name: '상하이 종합', region: '중국 상하이 · SSE', hours: '09:30 – 15:00 CST', dim: '지수 · 상하이 거래대금 · 분봉', note: '상하이 종합 흐름과 오전·종일 거래량 리듬을 한눈에 파악' },
+            szse: { name: '선전 성분', region: '중국 선전 · SZSE', hours: '09:30 – 15:00 CST', dim: '지수 · 선전 거래대금 · 분봉', note: '성장·기술주 중심 선전 시장의 장중 파동을 선명하게 관찰' },
+            n225: { name: '니케이 225', region: '일본 도쿄 · TSE', hours: '09:00 – 15:30 JST', dim: '아시아 선행 · 지수 · 분봉', note: '아시아 거래일의 문을 열며 동아시아 위험 선호 심리를 반영' },
+            spx: { name: 'S&P 500', region: '미국 뉴욕 · NYSE', hours: '09:30 – 16:00 EST', dim: '글로벌 기준 · 지수 · 분봉', note: '미국 대표 500대 기업을 아우르는 글로벌 시장의 핵심 기준점' },
+            ftse: { name: 'FTSE 100', region: '영국 런던 · LSE', hours: '08:00 – 16:30 GMT', dim: '유럽 창구 · 지수 · 분봉', note: '아시아 마감과 미국 개장을 잇는 유럽 대표 벤치마크 지수' }
+          }
+        }
+      };
+
+      const candleSeries = {
+        hsi: {
+          code: 'HSI',
+          candles: [
+            { low: 20, high: 46, open: 26, close: 40 },
+            { low: 28, high: 56, open: 34, close: 50 },
+            { low: 25, high: 52, open: 45, close: 33 },
+            { low: 33, high: 62, open: 38, close: 57 },
+            { low: 42, high: 70, open: 47, close: 64 },
+            { low: 36, high: 65, open: 58, close: 44 },
+            { low: 44, high: 74, open: 48, close: 68 },
+            { low: 54, high: 84, open: 60, close: 78 },
+            { low: 49, high: 78, open: 72, close: 58 },
+            { low: 52, high: 80, open: 57, close: 74 },
+            { low: 60, high: 88, open: 66, close: 82 },
+            { low: 64, high: 93, open: 70, close: 87 }
+          ]
+        },
+        sse: {
+          code: 'SSE',
+          candles: [
+            { low: 24, high: 50, open: 30, close: 44 },
+            { low: 30, high: 54, open: 46, close: 36 },
+            { low: 26, high: 58, open: 32, close: 51 },
+            { low: 38, high: 66, open: 43, close: 60 },
+            { low: 44, high: 72, open: 50, close: 66 },
+            { low: 40, high: 69, open: 62, close: 48 },
+            { low: 46, high: 76, open: 52, close: 70 },
+            { low: 50, high: 79, open: 68, close: 58 },
+            { low: 53, high: 82, open: 58, close: 76 },
+            { low: 58, high: 86, open: 64, close: 80 },
+            { low: 55, high: 84, open: 76, close: 66 },
+            { low: 62, high: 91, open: 68, close: 85 }
+          ]
+        },
+        szse: {
+          code: 'SZSE',
+          candles: [
+            { low: 18, high: 44, open: 22, close: 38 },
+            { low: 24, high: 54, open: 30, close: 48 },
+            { low: 32, high: 64, open: 38, close: 58 },
+            { low: 28, high: 60, open: 52, close: 38 },
+            { low: 36, high: 68, open: 42, close: 62 },
+            { low: 45, high: 78, open: 51, close: 72 },
+            { low: 40, high: 73, open: 66, close: 50 },
+            { low: 48, high: 81, open: 54, close: 75 },
+            { low: 56, high: 87, open: 62, close: 81 },
+            { low: 52, high: 84, open: 76, close: 62 },
+            { low: 58, high: 90, open: 64, close: 84 },
+            { low: 66, high: 95, open: 72, close: 90 }
+          ]
+        },
+        n225: {
+          code: 'N225',
+          candles: [
+            { low: 30, high: 56, open: 36, close: 50 },
+            { low: 36, high: 64, open: 42, close: 58 },
+            { low: 42, high: 70, open: 48, close: 64 },
+            { low: 38, high: 66, open: 60, close: 46 },
+            { low: 44, high: 72, open: 50, close: 66 },
+            { low: 50, high: 78, open: 56, close: 72 },
+            { low: 46, high: 74, open: 68, close: 54 },
+            { low: 52, high: 80, open: 58, close: 74 },
+            { low: 58, high: 86, open: 64, close: 80 },
+            { low: 54, high: 82, open: 75, close: 63 },
+            { low: 60, high: 88, open: 66, close: 82 },
+            { low: 56, high: 85, open: 78, close: 69 }
+          ]
+        },
+        spx: {
+          code: 'SPX',
+          candles: [
+            { low: 26, high: 50, open: 32, close: 45 },
+            { low: 32, high: 58, open: 38, close: 52 },
+            { low: 36, high: 62, open: 42, close: 57 },
+            { low: 34, high: 60, open: 54, close: 42 },
+            { low: 40, high: 68, open: 46, close: 63 },
+            { low: 46, high: 74, open: 52, close: 69 },
+            { low: 52, high: 80, open: 58, close: 75 },
+            { low: 48, high: 76, open: 70, close: 58 },
+            { low: 55, high: 83, open: 61, close: 78 },
+            { low: 60, high: 88, open: 66, close: 83 },
+            { low: 64, high: 91, open: 70, close: 86 },
+            { low: 68, high: 94, open: 74, close: 89 }
+          ]
+        },
+        ftse: {
+          code: 'UKX',
+          candles: [
+            { low: 32, high: 56, open: 38, close: 50 },
+            { low: 28, high: 54, open: 48, close: 36 },
+            { low: 34, high: 60, open: 40, close: 55 },
+            { low: 40, high: 66, open: 46, close: 60 },
+            { low: 36, high: 64, open: 58, close: 44 },
+            { low: 42, high: 69, open: 48, close: 64 },
+            { low: 48, high: 75, open: 54, close: 70 },
+            { low: 44, high: 72, open: 66, close: 52 },
+            { low: 50, high: 78, open: 56, close: 72 },
+            { low: 54, high: 82, open: 60, close: 76 },
+            { low: 50, high: 79, open: 72, close: 60 },
+            { low: 56, high: 84, open: 62, close: 79 }
+          ]
+        }
+      };
+
+      const STORAGE_KEY = 'joveso_portal_lang';
+      const DEFAULT_LANG = 'en';
+      let currentLang = DEFAULT_LANG;
+      let activeMarket = 'hsi';
+
+      const candleBars = document.getElementById('candle-bars');
+      const trendLine = document.getElementById('trend-line');
+      const trendArea = document.getElementById('trend-area');
+      const vistaName = document.getElementById('vista-name');
+      const vistaRegion = document.getElementById('vista-region');
+      const vistaHours = document.getElementById('vista-hours');
+      const vistaDim = document.getElementById('vista-dim');
+      const vistaNote = document.getElementById('vista-note');
+      const metaDescEl = document.querySelector('meta[name="description"]');
+
+      const langSwitcher = document.getElementById('lang-switcher');
+      const langTrigger = document.getElementById('lang-trigger');
+      const langMenu = document.getElementById('lang-menu');
+      const langCurrentLabel = document.getElementById('lang-current-label');
+      const langOptions = Array.from(document.querySelectorAll('.lang-option'));
+      const marketChips = Array.from(document.querySelectorAll('.market-chip'));
+
+      function renderMarket(key, animateCandles = true) {
+        activeMarket = candleSeries[key] ? key : 'hsi';
+        const dict = i18n[currentLang];
+        const text = dict.markets[activeMarket];
+        const series = candleSeries[activeMarket];
+
+        vistaName.innerHTML = `${text.name} <span lang="en">${series.code}</span>`;
+        vistaRegion.textContent = text.region;
+        vistaHours.textContent = text.hours;
+        vistaDim.textContent = text.dim;
+        vistaNote.textContent = text.note;
+
+        if (!animateCandles && candleBars.childElementCount === series.candles.length) {
+          return;
+        }
+
+        candleBars.innerHTML = '';
+        const count = series.candles.length;
+        const points = [];
+
+        series.candles.forEach((c, idx) => {
+          const isUp = c.close >= c.open;
+          const bodyBottom = Math.min(c.open, c.close);
+          const bodyHeight = Math.max(4, Math.abs(c.close - c.open));
+          const el = document.createElement('span');
+          el.className = `candle ${isUp ? 'is-up' : 'is-down'}`;
+          el.style.setProperty('--low', `${c.low}%`);
+          el.style.setProperty('--wick-h', `${c.high - c.low}%`);
+          el.style.setProperty('--body-b', `${bodyBottom}%`);
+          el.style.setProperty('--body-h', `${bodyHeight}%`);
+          el.style.setProperty('--stagger', `${idx * 24}ms`);
+          candleBars.appendChild(el);
+
+          const x = ((idx + 0.5) / count) * 360;
+          const mid = (c.open + c.close) / 2;
+          const y = 165 - (mid / 100) * 150 - 7;
+          points.push([x, y]);
+        });
+
+        if (points.length) {
+          let lineD = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+          for (let i = 1; i < points.length; i++) {
+            const [px, py] = points[i - 1];
+            const [cx, cy] = points[i];
+            const mx = ((px + cx) / 2).toFixed(1);
+            lineD += ` C ${mx} ${py.toFixed(1)}, ${mx} ${cy.toFixed(1)}, ${cx.toFixed(1)} ${cy.toFixed(1)}`;
+          }
+          const lastX = points[points.length - 1][0].toFixed(1);
+          const firstX = points[0][0].toFixed(1);
+          trendLine.setAttribute('d', lineD);
+          trendArea.setAttribute('d', `${lineD} L ${lastX} 165 L ${firstX} 165 Z`);
+        }
+      }
+
+      function applyLanguage(lang, persist = true) {
+        const nextLang = Object.hasOwn(i18n, lang) ? lang : DEFAULT_LANG;
+        currentLang = nextLang;
+        const dict = i18n[nextLang];
+
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.pageTitle;
+        if (metaDescEl) metaDescEl.setAttribute('content', dict.metaDesc);
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.dataset.i18nAria;
+          if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.dataset.i18nTitle;
+          if (dict[key] !== undefined) el.setAttribute('title', dict[key]);
+        });
+
+        marketChips.forEach((chip) => {
+          const m = chip.dataset.market;
+          if (dict.markets[m]) chip.textContent = dict.markets[m].name;
+        });
+
+        langCurrentLabel.textContent = dict.shortLabel;
+        langOptions.forEach((opt) => {
+          const active = opt.dataset.lang === nextLang;
+          opt.classList.toggle('is-active', active);
+          opt.setAttribute('aria-checked', String(active));
+        });
+
+        renderMarket(activeMarket, false);
+        updateClocks();
+        syncCollapseA11y();
+
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, nextLang);
+          } catch (_) {}
+        }
+      }
+
+      function setLangMenuOpen(open) {
+        langTrigger.setAttribute('aria-expanded', String(open));
+        langMenu.hidden = !open;
+      }
+
+      langTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langTrigger.getAttribute('aria-expanded') === 'true';
+        setLangMenuOpen(!isOpen);
+      });
+
+      langOptions.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          applyLanguage(opt.dataset.lang, true);
+          setLangMenuOpen(false);
+          langTrigger.focus();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!langSwitcher.contains(e.target)) {
+          setLangMenuOpen(false);
+        }
+      });
+
+      marketChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          marketChips.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+          renderMarket(btn.dataset.market, true);
+        });
+      });
+
+      document.querySelectorAll('.vista-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const view = tab.dataset.view;
+          document.querySelectorAll('.vista-tab').forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.getElementById('view-kline').hidden = view !== 'kline';
+          document.getElementById('view-turnover').hidden = view !== 'turnover';
+        });
+      });
+
+      // 赏景模式切换 + 可拖动 & 可收起全景入口浮条
+      const scenicToggle = document.getElementById('scenic-toggle');
+      const scenicDock = document.getElementById('scenic-dock');
+      const scenicRestore = document.getElementById('scenic-restore');
+      const scenicCollapse = document.getElementById('scenic-collapse');
+      let dockCollapsed = false;
+      let dockPositioned = false;
+      let suppressClick = false;
+
+      function syncCollapseA11y() {
+        const dict = i18n[currentLang];
+        scenicCollapse.textContent = dockCollapsed ? '<<' : '>>';
+        scenicCollapse.setAttribute('aria-expanded', String(!dockCollapsed));
+        scenicCollapse.setAttribute('aria-label', dockCollapsed ? dict.scenicExpandAria : dict.scenicCollapseAria);
+        scenicCollapse.setAttribute('title', dockCollapsed ? dict.scenicExpandTitle : dict.scenicCollapseTitle);
+      }
+
+      function clampDockToViewport() {
+        if (!dockPositioned || scenicDock.hidden) return;
+        const margin = 12;
+        const rect = scenicDock.getBoundingClientRect();
+        const maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+        const maxTop = Math.max(margin, window.innerHeight - rect.height - margin);
+        const clampedLeft = Math.min(Math.max(margin, rect.left), maxLeft);
+        const clampedTop = Math.min(Math.max(margin, rect.top), maxTop);
+        scenicDock.style.left = `${clampedLeft}px`;
+        scenicDock.style.top = `${clampedTop}px`;
+        scenicDock.style.right = 'auto';
+        scenicDock.style.bottom = 'auto';
+        scenicDock.style.transform = 'none';
+      }
+
+      function setDockCollapsed(collapsed) {
+        dockCollapsed = collapsed;
+        scenicDock.classList.toggle('is-collapsed', collapsed);
+        syncCollapseA11y();
+        if (dockPositioned) {
+          requestAnimationFrame(() => {
+            clampDockToViewport();
+            setTimeout(clampDockToViewport, 280);
+          });
+        }
+      }
+
+      function setScenicMode(active, moveFocus = true) {
+        document.body.classList.toggle('is-scenic', active);
+        scenicToggle.setAttribute('aria-pressed', String(active));
+        scenicDock.hidden = !active;
+        if (active) {
+          setLangMenuOpen(false);
+          requestAnimationFrame(clampDockToViewport);
+          if (moveFocus) {
+            (dockCollapsed ? scenicCollapse : scenicRestore).focus();
+          }
+        } else if (moveFocus) {
+          scenicToggle.focus();
+        }
+      }
+
+      scenicToggle.addEventListener('click', () => setScenicMode(true, true));
+
+      scenicRestore.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          return;
+        }
+        setScenicMode(false, true);
+      });
+
+      scenicCollapse.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          return;
+        }
+        setDockCollapsed(!dockCollapsed);
+      });
+
+      // 支持鼠标与触屏自由拖动“进入门户”浮条，自动限制在可视区域内
+      let dragState = null;
+
+      scenicDock.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const rect = scenicDock.getBoundingClientRect();
+        dragState = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          originLeft: rect.left,
+          originTop: rect.top,
+          moved: false
+        };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+
+        if (!dragState.moved && Math.hypot(dx, dy) > 5) {
+          dragState.moved = true;
+          dockPositioned = true;
+          scenicDock.classList.add('is-dragging');
+          try {
+            scenicDock.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+
+        if (dragState.moved) {
+          const margin = 12;
+          const rect = scenicDock.getBoundingClientRect();
+          const maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+          const maxTop = Math.max(margin, window.innerHeight - rect.height - margin);
+          const nextLeft = Math.min(Math.max(margin, dragState.originLeft + dx), maxLeft);
+          const nextTop = Math.min(Math.max(margin, dragState.originTop + dy), maxTop);
+          scenicDock.style.left = `${nextLeft}px`;
+          scenicDock.style.top = `${nextTop}px`;
+          scenicDock.style.right = 'auto';
+          scenicDock.style.bottom = 'auto';
+          scenicDock.style.transform = 'none';
+        }
+      });
+
+      function endDrag(e) {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        if (dragState.moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 120);
+          scenicDock.classList.remove('is-dragging');
+          try {
+            scenicDock.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+        dragState = null;
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', clampDockToViewport);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (langTrigger.getAttribute('aria-expanded') === 'true') {
+            setLangMenuOpen(false);
+            langTrigger.focus();
+          } else if (document.body.classList.contains('is-scenic')) {
+            setScenicMode(false, true);
+          }
+        }
+      });
+
+      // 全球交易时段实时时钟
+      const sessionRules = {
+        cn: { sessions: [[9 * 60 + 30, 11 * 60 + 30], [13 * 60, 15 * 60]], lunch: [11 * 60 + 30, 13 * 60] },
+        hk: { sessions: [[9 * 60 + 30, 12 * 60], [13 * 60, 16 * 60]], lunch: [12 * 60, 13 * 60] },
+        jp: { sessions: [[9 * 60, 11 * 60 + 30], [12 * 60 + 30, 15 * 60 + 30]], lunch: [11 * 60 + 30, 12 * 60 + 30] },
+        uk: { sessions: [[8 * 60, 16 * 60 + 30]] },
+        us: { sessions: [[9 * 60 + 30, 16 * 60]] }
+      };
+
+      const localClockEl = document.getElementById('user-local-clock');
+      const clockItems = Array.from(document.querySelectorAll('.clock-item'));
+
+      function getMarketParts(date, timeZone) {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone,
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(date);
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        const hour = Number(map.hour) % 24;
+        const minute = Number(map.minute);
+        return {
+          weekday: map.weekday,
+          timeStr: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+          minutes: hour * 60 + minute
+        };
+      }
+
+      function updateClocks() {
+        const now = new Date();
+        const dict = i18n[currentLang];
+
+        localClockEl.textContent = now.toLocaleTimeString(dict.htmlLang, {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+
+        clockItems.forEach((item) => {
+          const tz = item.dataset.tz;
+          const id = item.dataset.marketId;
+          const rule = sessionRules[id];
+          const { weekday, timeStr, minutes } = getMarketParts(now, tz);
+          const isWeekend = weekday === 'Sat' || weekday === 'Sun';
+
+          let statusText = dict.statusClosed;
+          let statusClass = 'is-closed';
+
+          if (!isWeekend && rule) {
+            const inSession = rule.sessions.some(([s, e]) => minutes >= s && minutes < e);
+            const inLunch = rule.lunch && minutes >= rule.lunch[0] && minutes < rule.lunch[1];
+            if (inSession) {
+              statusText = dict.statusOpen;
+              statusClass = 'is-open';
+            } else if (inLunch) {
+              statusText = dict.statusLunch;
+              statusClass = 'is-lunch';
+            }
+          }
+
+          item.querySelector('.clock-time').textContent = timeStr;
+          const badge = item.querySelector('.status-pill');
+          badge.textContent = statusText;
+          badge.className = `status-pill ${statusClass}`;
+        });
+      }
+
+      // URL 语言优先，其次是已保存的语言，最后使用默认语言。
+      function detectInitialLang() {
+        const param = new URLSearchParams(window.location.search).get('lang');
+        if (Object.hasOwn(i18n, param)) return param;
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (Object.hasOwn(i18n, saved)) return saved;
+        } catch (_) {}
+        return DEFAULT_LANG;
+      }
+
+      renderMarket('hsi', true);
+      applyLanguage(detectInitialLang(), false);
+      setScenicMode(true, false);
+      setInterval(updateClocks, 1000);
+
+      // 极轻柔的鼠标视差微动（仅在桌面指针且未开启减弱动效时生效）
+      const backdrop = document.querySelector('.scenic-backdrop');
+      const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        && window.matchMedia('(pointer: fine)').matches;
+
+      if (allowMotion && backdrop) {
+        let rafId = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        window.addEventListener('pointermove', (e) => {
+          targetX = (e.clientX / window.innerWidth - 0.5) * -14;
+          targetY = (e.clientY / window.innerHeight - 0.5) * -10;
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              backdrop.style.setProperty('--px', `${targetX.toFixed(1)}px`);
+              backdrop.style.setProperty('--py', `${targetY.toFixed(1)}px`);
+              rafId = 0;
+            });
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
