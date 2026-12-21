@@ -46,6 +46,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #93cef0;
   color: var(--ink);
   font-family: var(--sans);
@@ -194,10 +195,26 @@ button {
   100% { transform: translate3d(118px, -148px, 0) scale(0.7); opacity: 0; }
 }
 
-/* 赏景模式：淡出所有前景卡片，完整展示晴空海岛草地 */
+/* 赏景模式：锁止无效滚动并彻底隐藏前景门户，完整展示晴空海岛草地 */
+html.is-scenic,
+body.is-scenic {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
 body.is-scenic .portal-shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(14px);
+  pointer-events: none;
+}
+
+body.is-scenic .skip-link {
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -207,16 +224,15 @@ body.is-scenic .scenic-veil {
 
 .scenic-dock {
   position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  left: max(1.25rem, env(safe-area-inset-left));
+  top: max(1.25rem, env(safe-area-inset-top));
   z-index: 60;
   display: inline-flex;
   align-items: center;
   padding: 0.28rem;
   border: 1px solid rgba(255, 255, 255, 0.86);
   border-radius: var(--radius-pill);
-  background: rgba(248, 253, 255, 0.82);
+  background: rgba(248, 253, 255, 0.84);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: var(--ink);
@@ -285,6 +301,7 @@ body.is-scenic .scenic-veil {
   height: 0;
   padding: 0;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -340,7 +357,8 @@ body.is-scenic .scenic-veil {
 .portal-shell {
   position: relative;
   z-index: 1;
-  transition: opacity 420ms ease, transform 420ms ease;
+  visibility: visible;
+  transition: opacity 420ms ease, transform 420ms ease, visibility 420ms ease;
 }
 
 .frame {
@@ -1463,27 +1481,41 @@ body.is-scenic .scenic-veil {
 }
 
 @media (max-width: 48rem) {
+  /* 手机竖屏下优化海岛、灯塔、碧海与野花草地的构图居中比例 */
+  .scenic-backdrop {
+    background-position: 61% 52%;
+  }
+
+  .scenic-dock {
+    left: max(0.85rem, env(safe-area-inset-left));
+    top: max(0.85rem, env(safe-area-inset-top));
+  }
+
   .frame {
     width: min(100% - 1.5rem, 75rem);
   }
 
+  .topbar-wrap {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
   .topbar {
-    gap: 0.5rem;
+    gap: 0.45rem;
     border-radius: 22px;
-    padding: 0.5rem 0.65rem;
+    padding: 0.48rem 0.62rem;
   }
 
   .brand {
-    gap: 0.48rem;
+    gap: 0.45rem;
   }
 
   .brand-emblem svg {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
 
   .brand-text strong {
-    font-size: 1.32rem;
+    font-size: 1.26rem;
   }
 
   .brand-text small {
@@ -1491,7 +1523,7 @@ body.is-scenic .scenic-veil {
   }
 
   .topbar-actions {
-    gap: 0.36rem;
+    gap: 0.34rem;
   }
 
   .ghost-pill span {
@@ -1499,46 +1531,200 @@ body.is-scenic .scenic-veil {
   }
 
   .ghost-pill {
-    padding: 0.48rem 0.56rem;
+    padding: 0.46rem 0.54rem;
   }
 
   .lang-trigger {
-    gap: 0.25rem;
-    padding: 0.44rem 0.58rem;
+    gap: 0.24rem;
+    padding: 0.44rem 0.56rem;
     font-size: 0.76rem;
   }
 
+  .lang-menu {
+    right: -0.35rem;
+    min-width: 9.6rem;
+  }
+
   .cta-pill {
-    gap: 0.28rem;
-    padding: 0.46rem 0.72rem;
+    gap: 0.26rem;
+    padding: 0.46rem 0.7rem;
     font-size: 0.76rem;
+  }
+
+  .hero {
+    gap: 1.45rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .sky-badge {
+    font-size: 0.78rem;
+    padding: 0.36rem 0.82rem;
+  }
+
+  .hero h1,
+  :lang(en) .hero h1 {
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  .hero-lead {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  .btn-ocean,
+  .btn-glass {
+    width: 100%;
+    padding: 0.78rem 0.9rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .quick-chips {
+    margin-top: 1.15rem;
+    gap: 0.38rem;
+  }
+
+  .market-chip {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.78rem;
+  }
+
+  .vista-card {
+    padding: 1.1rem;
+    border-radius: 22px;
+  }
+
+  .vista-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .vista-title {
+    font-size: 1.28rem;
+  }
+
+  .chart-stage,
+  .turnover-bars {
+    height: 172px;
+    min-height: 172px;
+  }
+
+  .vista-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .vista-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .vista-meta > div:first-child {
+    grid-column: span 2;
+  }
+
+  .horizon-spacer {
+    padding-block: 2rem;
+  }
+
+  .section {
+    padding-block: 1.1rem;
   }
 
   .section-head {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  .bento-grid {
+    gap: 0.9rem;
   }
 
   .portal-card,
   .portal-card.card-wide {
     grid-column: span 12;
+    padding: 1.25rem;
+    gap: 0.9rem;
+    border-radius: 22px;
+  }
+
+  .sessions-panel {
+    padding: 1.15rem;
+    border-radius: 22px;
   }
 
   .clock-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
-  .vista-meta {
-    grid-template-columns: 1fr;
+  .clock-item {
+    padding: 0.85rem;
+    border-radius: 15px;
+  }
+
+  .clock-item:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .clock-head {
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .clock-head strong {
+    font-size: 0.84rem;
+    line-height: 1.3;
+  }
+
+  .clock-time {
+    font-size: 1.32rem;
+  }
+
+  .island-banner {
+    padding: 1.3rem;
+    gap: 1.15rem;
+    border-radius: 22px;
+  }
+
+  .banner-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .site-footer-wrap {
+    padding: 1rem 0 max(1.8rem, env(safe-area-inset-bottom));
   }
 
   .glass-footer {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1rem 1.15rem;
   }
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 24rem) {
+  .hero-cta-row,
+  .banner-actions,
   .clock-grid {
     grid-template-columns: 1fr;
   }

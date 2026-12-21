@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-scenic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,9 +31,9 @@
     </div>
   </div>
 
-  <!-- 赏景模式下显示的可拖动、可收起轻盈入口浮条 -->
-  <div class="scenic-dock" id="scenic-dock" role="region" aria-label="Scenic mode portal launcher" data-i18n-aria="scenicDockAria">
-    <button type="button" class="scenic-enter-btn" id="scenic-restore" aria-label="Enter portal interface" data-i18n-aria="scenicRestoreAria" title="Click to enter portal, or drag to reposition" data-i18n-title="scenicDragHint">
+  <!-- 赏景模式下显示的可拖动、可收起轻盈入口浮条（默认位于左上角并收起为 >>） -->
+  <div class="scenic-dock is-collapsed" id="scenic-dock" role="region" aria-label="Scenic mode portal launcher" data-i18n-aria="scenicDockAria">
+    <button type="button" class="scenic-enter-btn" id="scenic-restore" tabindex="-1" aria-hidden="true" aria-label="Enter portal interface" data-i18n-aria="scenicRestoreAria" title="Click to enter portal, or drag to reposition" data-i18n-title="scenicDragHint">
       <span class="scenic-grip" aria-hidden="true">
         <svg viewBox="0 0 12 16" width="10" height="14" fill="currentColor">
           <circle cx="3.5" cy="4" r="1.2"/>
@@ -47,10 +47,10 @@
       <span data-i18n="scenicRestore">Enter Portal</span>
     </button>
     <span class="scenic-divider" aria-hidden="true"></span>
-    <button type="button" class="scenic-collapse-btn" id="scenic-collapse" aria-expanded="true" aria-label="Collapse Enter Portal button" title="Collapse for clearer view">&gt;&gt;</button>
+    <button type="button" class="scenic-collapse-btn" id="scenic-collapse" aria-expanded="false" aria-label="Expand Enter Portal button" title="Expand Enter Portal">&gt;&gt;</button>
   </div>
 
-  <div class="portal-shell" id="portal-shell">
+  <div class="portal-shell" id="portal-shell" inert aria-hidden="true">
     <!-- 顶部海玻璃悬浮导航栏 -->
     <header class="topbar-wrap">
       <div class="frame topbar">
@@ -1010,7 +1010,10 @@
         const text = dict.markets[activeMarket];
         const series = candleSeries[activeMarket];
 
-        vistaName.innerHTML = `${text.name} <span lang="en">${series.code}</span>`;
+        const codeEl = document.createElement('span');
+        codeEl.lang = 'en';
+        codeEl.textContent = series.code;
+        vistaName.replaceChildren(document.createTextNode(`${text.name} `), codeEl);
         vistaRegion.textContent = text.region;
         vistaHours.textContent = text.hours;
         vistaDim.textContent = text.dim;
@@ -1155,21 +1158,25 @@
         });
       });
 
-      // 赏景模式切换 + 可拖动 & 可收起全景入口浮条
+      // 赏景模式切换 + 左上角可拖动 & 可收起全景入口浮条
+      const portalShell = document.getElementById('portal-shell');
+      const skipLink = document.querySelector('.skip-link');
       const scenicToggle = document.getElementById('scenic-toggle');
       const scenicDock = document.getElementById('scenic-dock');
       const scenicRestore = document.getElementById('scenic-restore');
       const scenicCollapse = document.getElementById('scenic-collapse');
-      let dockCollapsed = false;
+      let dockCollapsed = true;
       let dockPositioned = false;
       let suppressClick = false;
 
       function syncCollapseA11y() {
         const dict = i18n[currentLang];
-        scenicCollapse.textContent = dockCollapsed ? '<<' : '>>';
+        scenicCollapse.textContent = dockCollapsed ? '>>' : '<<';
         scenicCollapse.setAttribute('aria-expanded', String(!dockCollapsed));
         scenicCollapse.setAttribute('aria-label', dockCollapsed ? dict.scenicExpandAria : dict.scenicCollapseAria);
         scenicCollapse.setAttribute('title', dockCollapsed ? dict.scenicExpandTitle : dict.scenicCollapseTitle);
+        scenicRestore.tabIndex = dockCollapsed ? -1 : 0;
+        scenicRestore.setAttribute('aria-hidden', String(dockCollapsed));
       }
 
       function clampDockToViewport() {
@@ -1200,7 +1207,14 @@
       }
 
       function setScenicMode(active, moveFocus = true) {
+        document.documentElement.classList.toggle('is-scenic', active);
         document.body.classList.toggle('is-scenic', active);
+        portalShell.inert = active;
+        portalShell.setAttribute('aria-hidden', String(active));
+        if (skipLink) {
+          skipLink.inert = active;
+          skipLink.setAttribute('aria-hidden', String(active));
+        }
         scenicToggle.setAttribute('aria-pressed', String(active));
         scenicDock.hidden = !active;
         if (active) {
@@ -1217,7 +1231,7 @@
       scenicToggle.addEventListener('click', () => setScenicMode(true, true));
 
       scenicRestore.addEventListener('click', (e) => {
-        if (suppressClick) {
+        if (suppressClick || dockCollapsed) {
           e.preventDefault();
           return;
         }
@@ -1225,11 +1239,20 @@
       });
 
       scenicCollapse.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (suppressClick) {
           e.preventDefault();
           return;
         }
         setDockCollapsed(!dockCollapsed);
+      });
+
+      // 点击页面其他空白区域时自动收起“进入门户”浮条
+      document.addEventListener('click', (e) => {
+        if (suppressClick || !document.body.classList.contains('is-scenic') || dockCollapsed) return;
+        if (!scenicDock.contains(e.target)) {
+          setDockCollapsed(true);
+        }
       });
 
       // 支持鼠标与触屏自由拖动“进入门户”浮条，自动限制在可视区域内
@@ -1300,7 +1323,12 @@
             setLangMenuOpen(false);
             langTrigger.focus();
           } else if (document.body.classList.contains('is-scenic')) {
-            setScenicMode(false, true);
+            if (!dockCollapsed) {
+              setDockCollapsed(true);
+              scenicCollapse.focus();
+            } else {
+              setScenicMode(false, true);
+            }
           }
         }
       });

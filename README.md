@@ -1,16 +1,20 @@
 # JoveSo · GitHub Pages
 
-JoveSo 是全球市场指数的静态介绍页，发布地址为 [joveso.github.io](https://joveso.github.io/)，对应仓库是 [joveso/joveso.github.io](https://github.com/joveso/joveso.github.io)。首页是 `index.html`，样式和图片使用相对路径。`.nojekyll` 让 GitHub Pages 直接发布静态文件。
+<p>
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-## 本地预览
+JoveSo is a static introduction and portal page for global market indices, published at [joveso.github.io](https://joveso.github.io/) from [joveso/joveso.github.io](https://github.com/joveso/joveso.github.io). The entry file is `index.html`, with relative paths for stylesheets and background assets. `.nojekyll` allows GitHub Pages to serve the static files directly from the repository root.
 
-在仓库根目录运行 `python3 -m http.server 8000`，然后打开 [http://localhost:8000/](http://localhost:8000/)。
+## Local Preview
 
-首次访问默认使用 English。可以在右上角切换语言，浏览器会记住选择。链接可用 `?lang=en`、`?lang=zh`、`?lang=ja` 或 `?lang=ko` 在本次访问覆盖已保存的语言。
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root, then open [http://localhost:8000/](http://localhost:8000/).
 
-## 推送到 GitHub
+On a first visit, the page defaults to English in scenic panorama mode (`>>` in the top-left corner expands the draggable **Enter Portal** control). Inside the portal, you can switch languages from the top-right menu and your preference is saved in the browser. You can also append `?lang=en`, `?lang=zh`, `?lang=ja`, or `?lang=ko` to override the saved language for that visit.
 
-`origin` 使用 HTTPS。使用 [GitHub CLI](https://cli.github.com/) 登录具有仓库写权限的账号，例如仓库所有者 `joveso`。在浏览器完成授权后，GitHub CLI 可为 Git 提供凭据，无需配置 SSH 或手动创建个人访问令牌。 [GitHub CLI 登录文档](https://cli.github.com/manual/gh_auth_login) · [Git 凭据配置文档](https://cli.github.com/manual/gh_auth_setup-git)
+## Pushing to GitHub
+
+`origin` uses HTTPS. Sign in with [GitHub CLI](https://cli.github.com/) using an account that has push access to the repository (such as the owner `joveso`). After browser authorization, GitHub CLI provides Git credentials without needing SSH keys or manually created personal access tokens. ([GitHub CLI Login Docs](https://cli.github.com/manual/gh_auth_login) · [Git Credential Setup Docs](https://cli.github.com/manual/gh_auth_setup-git))
 
 ```bash
 gh auth login --hostname github.com --git-protocol https --web
@@ -18,25 +22,25 @@ gh auth setup-git --hostname github.com
 gh api repos/joveso/joveso.github.io --jq '.permissions.push'
 ```
 
-最后一条命令应输出 `true`。如果是 `false`，请切换到有写权限的账号，或请仓库所有者邀请当前账号加入仓库并接受邀请。 [GitHub 仓库协作者文档](https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
+The last command should print `true`. If it returns `false`, switch to an account with push permission or have the repository owner invite your account as a collaborator. ([Managing Repository Access](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository))
 
-提交站点文件后，将 `main` 推送到远端。若本地已有待发布的提交，可以直接执行最后一条命令。
+After committing the site files, push `main` to `origin` (or run only the final command if your commit is already ready):
 
 ```bash
-git add -- .nojekyll index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md
+git add -- .nojekyll index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
 git diff --cached --name-status
 git commit -m "Update JoveSo Pages"
 git push -u origin main
 ```
 
-## 启用 GitHub Pages
+## Enabling GitHub Pages
 
-首次推送后，使用有仓库管理权限的账号打开 [Settings → Pages](https://github.com/joveso/joveso.github.io/settings/pages)，在 **Build and deployment** 下保存以下设置。 [GitHub Pages 发布源文档](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+After the first push, sign in with an account that has repository admin access, open [Settings → Pages](https://github.com/joveso/joveso.github.io/settings/pages), and save the following under **Build and deployment** ([Publishing Source Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)):
 
-| 设置 | 值 |
+| Setting | Value |
 | --- | --- |
 | Source | Deploy from a branch |
 | Branch | `main` |
 | Folder | `/ (root)` |
 
-启用后，每次推送到 `main` 都会触发部署。到 [GitHub Actions](https://github.com/joveso/joveso.github.io/actions) 确认 Pages 工作流成功，再打开 [joveso.github.io](https://joveso.github.io/) 验证首页和背景图片。
+Once enabled, every push to `main` triggers a GitHub Pages deployment. Confirm the workflow succeeds in [GitHub Actions](https://github.com/joveso/joveso.github.io/actions), then open [joveso.github.io](https://joveso.github.io/) to verify the page and background assets.
