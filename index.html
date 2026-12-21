@@ -15,9 +15,16 @@
 <body class="is-scenic">
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
-  <!-- 全屏固定风景背景层：浅蓝晴空 · 碧海 · 绿岛 · 阳光草地 -->
+  <!-- 全屏固定风景背景层：浅蓝晴空 · 碧海 · 绿岛 · 阳光草地（6 幕无文字海岛故事画卷） -->
   <div class="scenic-stage" aria-hidden="true">
-    <div class="scenic-backdrop"></div>
+    <div class="scenic-track" id="scenic-track">
+      <div class="scenic-slide is-active" data-scene="0" style="--pos-desktop: 56% 52%; --pos-mobile: 61% 52%;"></div>
+      <div class="scenic-slide" data-scene="1" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
+      <div class="scenic-slide" data-scene="2" style="--pos-desktop: 56% 52%; --pos-mobile: 63% 52%;"></div>
+      <div class="scenic-slide" data-scene="3" style="--pos-desktop: 56% 52%; --pos-mobile: 62% 52%;"></div>
+      <div class="scenic-slide" data-scene="4" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
+      <div class="scenic-slide" data-scene="5" style="--pos-desktop: 56% 52%; --pos-mobile: 59% 52%;"></div>
+    </div>
     <div class="scenic-veil"></div>
     <div class="sea-shimmer"></div>
     <div class="breeze-layer">
@@ -28,6 +35,30 @@
       <span class="breeze-mote m5"></span>
       <span class="breeze-mote m6"></span>
       <span class="breeze-mote m7"></span>
+    </div>
+  </div>
+
+  <!-- 赏景模式无文字故事导航（边缘微显切幕按钮 + 底部轻盈进度点） -->
+  <div class="scenic-story-ui" id="scenic-story-ui" role="region" aria-label="Scenic coastal story navigation" data-i18n-aria="storyRegionAria">
+    <button type="button" class="story-edge-btn story-prev" id="story-prev" aria-label="Previous scene" data-i18n-aria="storyPrevAria" title="Previous scene" data-i18n-title="storyPrevAria" hidden disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <button type="button" class="story-edge-btn story-next" id="story-next" aria-label="Next scene" data-i18n-aria="storyNextAria" title="Next scene" data-i18n-title="storyNextAria">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6"/>
+      </svg>
+    </button>
+
+    <div class="story-dots" id="story-dots" role="tablist" aria-label="Story scenes" data-i18n-aria="storyDotsAria">
+      <button type="button" class="story-dot is-active" role="tab" aria-selected="true" data-scene-target="0" aria-label="Scene 1 of 6" title="Scene 1 of 6"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="1" aria-label="Scene 2 of 6" title="Scene 2 of 6"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="2" aria-label="Scene 3 of 6" title="Scene 3 of 6"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="3" aria-label="Scene 4 of 6" title="Scene 4 of 6"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="4" aria-label="Scene 5 of 6" title="Scene 5 of 6"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="5" aria-label="Scene 6 of 6" title="Scene 6 of 6"></button>
     </div>
   </div>
 
@@ -481,6 +512,11 @@
           scenicExpandAria: '展开进入门户按钮',
           scenicCollapseTitle: '收起以减少遮挡',
           scenicExpandTitle: '展开进入门户',
+          storyRegionAria: '赏景海岛故事导航',
+          storyPrevAria: '上一幕',
+          storyNextAria: '下一幕',
+          storyDotsAria: '故事分幕',
+          storySceneLabel: '第 {n} 幕（共 {total} 幕）',
           brandAria: 'JoveSo 门户首页',
           brandSub: '晴空海岛 · 市场门户',
           mainNavAria: '主导航',
@@ -583,6 +619,11 @@
           scenicExpandAria: 'Expand Enter Portal button',
           scenicCollapseTitle: 'Collapse for clearer view',
           scenicExpandTitle: 'Expand Enter Portal',
+          storyRegionAria: 'Scenic coastal story navigation',
+          storyPrevAria: 'Previous scene',
+          storyNextAria: 'Next scene',
+          storyDotsAria: 'Story scenes',
+          storySceneLabel: 'Scene {n} of {total}',
           brandAria: 'JoveSo Portal Home',
           brandSub: 'Coastal Market Portal',
           mainNavAria: 'Primary navigation',
@@ -685,6 +726,11 @@
           scenicExpandAria: 'ボタンを展開する',
           scenicCollapseTitle: '折りたたんで全景を広く表示',
           scenicExpandTitle: 'ポータル入口を展開',
+          storyRegionAria: '景色ストーリーナビゲーション',
+          storyPrevAria: '前のシーン',
+          storyNextAria: '次のシーン',
+          storyDotsAria: 'ストーリーのシーン',
+          storySceneLabel: 'シーン {n} / {total}',
           brandAria: 'JoveSo ポータルホーム',
           brandSub: '晴空アイランド・市場ポータル',
           mainNavAria: 'メインナビゲーション',
@@ -787,6 +833,11 @@
           scenicExpandAria: '포털 들어가기 버튼 펼치기',
           scenicCollapseTitle: '접어서 파노라마 풍경 넓게 보기',
           scenicExpandTitle: '포털 들어가기 펼치기',
+          storyRegionAria: '풍경 스토리 탐색',
+          storyPrevAria: '이전 장면',
+          storyNextAria: '다음 장면',
+          storyDotsAria: '스토리 장면',
+          storySceneLabel: '장면 {n} / {total}',
           brandAria: 'JoveSo 포털 홈',
           brandSub: '맑은 바다·글로벌 마켓 포털',
           mainNavAria: '주요 내비게이션',
@@ -1100,6 +1151,7 @@
         renderMarket(activeMarket, false);
         updateClocks();
         syncCollapseA11y();
+        syncStoryA11y();
 
         if (persist) {
           try {
@@ -1158,16 +1210,137 @@
         });
       });
 
-      // 赏景模式切换 + 左上角可拖动 & 可收起全景入口浮条
+      // 赏景模式 6 幕无文字海岛故事 + 左上角可拖动 & 可收起全景入口浮条
       const portalShell = document.getElementById('portal-shell');
       const skipLink = document.querySelector('.skip-link');
       const scenicToggle = document.getElementById('scenic-toggle');
       const scenicDock = document.getElementById('scenic-dock');
       const scenicRestore = document.getElementById('scenic-restore');
       const scenicCollapse = document.getElementById('scenic-collapse');
+      const scenicTrack = document.getElementById('scenic-track');
+      const scenicSlides = Array.from(document.querySelectorAll('.scenic-slide'));
+      const scenicStoryUi = document.getElementById('scenic-story-ui');
+      const storyPrevBtn = document.getElementById('story-prev');
+      const storyNextBtn = document.getElementById('story-next');
+      const storyDots = Array.from(document.querySelectorAll('.story-dot'));
+
+      const sceneAssets = [
+        { webp: './assets/coastal-meadow-island.webp', jpg: './assets/coastal-meadow-island.jpg' },
+        { webp: './assets/coastal-story-1.webp', jpg: './assets/coastal-story-1.jpg' },
+        { webp: './assets/coastal-story-2.webp', jpg: './assets/coastal-story-2.jpg' },
+        { webp: './assets/coastal-story-3.webp', jpg: './assets/coastal-story-3.jpg' },
+        { webp: './assets/coastal-story-4.webp', jpg: './assets/coastal-story-4.jpg' },
+        { webp: './assets/coastal-story-5.webp', jpg: './assets/coastal-story-5.jpg' }
+      ];
+      const MAX_SCENE = sceneAssets.length - 1;
+      const loadedScenes = new Set([0]);
+      const supportsImageSet = typeof CSS !== 'undefined'
+        && CSS.supports('background-image', 'image-set(url("./assets/coastal-meadow-island.webp") type("image/webp"))');
+
+      let storySceneIndex = 0;
+      let renderedSceneIndex = 0;
       let dockCollapsed = true;
       let dockPositioned = false;
       let suppressClick = false;
+      let suppressOutsideTap = false;
+      let wheelLockedUntil = 0;
+
+      function loadSceneAsset(index) {
+        if (index < 0 || index > MAX_SCENE || loadedScenes.has(index)) return;
+        const slide = scenicSlides[index];
+        const asset = sceneAssets[index];
+        if (!slide || !asset) return;
+        loadedScenes.add(index);
+        slide.style.backgroundImage = supportsImageSet
+          ? `image-set(url('${asset.webp}') type('image/webp'), url('${asset.jpg}') type('image/jpeg'))`
+          : `url('${asset.jpg}')`;
+      }
+
+      function prefetchAdjacentScenes(index) {
+        loadSceneAsset(index + 1);
+        loadSceneAsset(index - 1);
+      }
+
+      function syncStoryA11y() {
+        const dict = i18n[currentLang];
+        const template = dict.storySceneLabel || 'Scene {n} of {total}';
+        storyDots.forEach((dot, idx) => {
+          const label = template.replace('{n}', String(idx + 1)).replace('{total}', String(sceneAssets.length));
+          dot.setAttribute('aria-label', label);
+          dot.setAttribute('title', label);
+        });
+      }
+
+      function syncStoryControls() {
+        const atStart = storySceneIndex <= 0;
+        const atEnd = storySceneIndex >= MAX_SCENE;
+        storyPrevBtn.hidden = atStart;
+        storyPrevBtn.disabled = atStart;
+        storyNextBtn.hidden = atEnd;
+        storyNextBtn.disabled = atEnd;
+        storyDots.forEach((dot, idx) => {
+          const active = idx === storySceneIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      function renderBackdropScene(targetIndex) {
+        const nextIndex = Math.min(Math.max(0, targetIndex), MAX_SCENE);
+        loadSceneAsset(nextIndex);
+        renderedSceneIndex = nextIndex;
+        scenicSlides.forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === nextIndex);
+          slide.classList.remove('is-peeking');
+          slide.style.opacity = '';
+        });
+        scenicTrack.style.setProperty('--drag-x', '0px');
+      }
+
+      function triggerBoundaryBounce(direction) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const cls = direction > 0 ? 'is-bounce-end' : 'is-bounce-start';
+        scenicTrack.classList.remove('is-bounce-start', 'is-bounce-end');
+        void scenicTrack.offsetWidth;
+        scenicTrack.classList.add(cls);
+        setTimeout(() => {
+          scenicTrack.classList.remove(cls);
+        }, 320);
+      }
+
+      function goToStoryScene(targetIndex) {
+        if (targetIndex < 0) {
+          triggerBoundaryBounce(-1);
+          return;
+        }
+        if (targetIndex > MAX_SCENE) {
+          triggerBoundaryBounce(1);
+          return;
+        }
+        if (targetIndex === storySceneIndex && renderedSceneIndex === targetIndex) return;
+        storySceneIndex = targetIndex;
+        renderBackdropScene(storySceneIndex);
+        syncStoryControls();
+        prefetchAdjacentScenes(storySceneIndex);
+      }
+
+      storyPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToStoryScene(storySceneIndex - 1);
+      });
+
+      storyNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToStoryScene(storySceneIndex + 1);
+      });
+
+      storyDots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(dot.dataset.sceneTarget);
+          if (!Number.isNaN(idx)) goToStoryScene(idx);
+        });
+      });
 
       function syncCollapseA11y() {
         const dict = i18n[currentLang];
@@ -1217,20 +1390,33 @@
         }
         scenicToggle.setAttribute('aria-pressed', String(active));
         scenicDock.hidden = !active;
+        scenicStoryUi.hidden = !active;
+        scenicStoryUi.inert = !active;
         if (active) {
           setLangMenuOpen(false);
+          renderBackdropScene(storySceneIndex);
+          syncStoryControls();
           requestAnimationFrame(clampDockToViewport);
           if (moveFocus) {
             (dockCollapsed ? scenicCollapse : scenicRestore).focus();
           }
-        } else if (moveFocus) {
-          scenicToggle.focus();
+        } else {
+          // 进入门户时将背景重置为第 0 幕纯净无人风景，同时保留 storySceneIndex 进度
+          renderBackdropScene(0);
+          if (moveFocus) {
+            scenicToggle.focus();
+          }
         }
       }
 
-      scenicToggle.addEventListener('click', () => setScenicMode(true, true));
+      scenicToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDockCollapsed(true);
+        setScenicMode(true, true);
+      });
 
       scenicRestore.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (suppressClick || dockCollapsed) {
           e.preventDefault();
           return;
@@ -1247,13 +1433,124 @@
         setDockCollapsed(!dockCollapsed);
       });
 
-      // 点击页面其他空白区域时自动收起“进入门户”浮条
+      // 点击页面其他空白区域时自动收起“进入门户”浮条（不与水平滑动切幕冲突）
       document.addEventListener('click', (e) => {
-        if (suppressClick || !document.body.classList.contains('is-scenic') || dockCollapsed) return;
-        if (!scenicDock.contains(e.target)) {
+        if (suppressClick || suppressOutsideTap || !document.body.classList.contains('is-scenic') || dockCollapsed) return;
+        if (!scenicDock.contains(e.target) && !scenicStoryUi.contains(e.target)) {
           setDockCollapsed(true);
         }
       });
+
+      // 赏景模式水平滑动切幕（支持手机触屏滑动 + 桌面鼠标拖拽 + 边缘回弹）
+      let storySwipe = null;
+      const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!document.body.classList.contains('is-scenic')) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (scenicDock.contains(e.target) || scenicStoryUi.contains(e.target)) return;
+        storySwipe = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          startTime: performance.now(),
+          dx: 0,
+          active: false,
+          peekIndex: -1
+        };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!storySwipe || e.pointerId !== storySwipe.pointerId) return;
+        const dx = e.clientX - storySwipe.startX;
+        const dy = e.clientY - storySwipe.startY;
+
+        if (!storySwipe.active) {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            storySwipe.active = true;
+            scenicTrack.classList.add('is-swiping');
+          } else if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx)) {
+            storySwipe = null;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        storySwipe.dx = dx;
+        const direction = dx < 0 ? 1 : -1;
+        const candidate = storySceneIndex + direction;
+        const atBoundary = candidate < 0 || candidate > MAX_SCENE;
+
+        if (atBoundary) {
+          const damped = Math.max(-28, Math.min(28, dx * 0.22));
+          scenicTrack.style.setProperty('--drag-x', prefersReducedMotion() ? '0px' : `${damped.toFixed(1)}px`);
+          if (storySwipe.peekIndex !== -1) {
+            const oldPeek = scenicSlides[storySwipe.peekIndex];
+            if (oldPeek) {
+              oldPeek.classList.remove('is-peeking');
+              oldPeek.style.opacity = '';
+            }
+            storySwipe.peekIndex = -1;
+          }
+          return;
+        }
+
+        loadSceneAsset(candidate);
+        if (storySwipe.peekIndex !== candidate) {
+          if (storySwipe.peekIndex !== -1 && scenicSlides[storySwipe.peekIndex]) {
+            scenicSlides[storySwipe.peekIndex].classList.remove('is-peeking');
+            scenicSlides[storySwipe.peekIndex].style.opacity = '';
+          }
+          storySwipe.peekIndex = candidate;
+        }
+
+        const followX = Math.max(-36, Math.min(36, dx * 0.16));
+        scenicTrack.style.setProperty('--drag-x', prefersReducedMotion() ? '0px' : `${followX.toFixed(1)}px`);
+        const peekSlide = scenicSlides[candidate];
+        if (peekSlide) {
+          const progress = Math.min(0.85, Math.abs(dx) / 160);
+          peekSlide.classList.add('is-peeking');
+          peekSlide.style.opacity = progress.toFixed(3);
+        }
+      });
+
+      function endStorySwipe(e) {
+        if (!storySwipe || e.pointerId !== storySwipe.pointerId) return;
+        const swipe = storySwipe;
+        storySwipe = null;
+        scenicTrack.classList.remove('is-swiping');
+
+        if (!swipe.active) return;
+
+        suppressOutsideTap = true;
+        setTimeout(() => { suppressOutsideTap = false; }, 160);
+
+        const elapsed = Math.max(1, performance.now() - swipe.startTime);
+        const velocity = Math.abs(swipe.dx) / elapsed;
+        const committed = Math.abs(swipe.dx) >= 48 || (Math.abs(swipe.dx) >= 26 && velocity >= 0.35);
+        const direction = swipe.dx < 0 ? 1 : -1;
+        const target = storySceneIndex + direction;
+
+        if (committed && target >= 0 && target <= MAX_SCENE) {
+          goToStoryScene(target);
+        } else {
+          renderBackdropScene(storySceneIndex);
+        }
+      }
+
+      window.addEventListener('pointerup', endStorySwipe);
+      window.addEventListener('pointercancel', endStorySwipe);
+
+      // 桌面触控板横向双指滑动切幕（带防连跳冷却）
+      window.addEventListener('wheel', (e) => {
+        if (!document.body.classList.contains('is-scenic')) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 24) return;
+        const now = performance.now();
+        if (now < wheelLockedUntil) return;
+        wheelLockedUntil = now + 520;
+        goToStoryScene(storySceneIndex + (e.deltaX > 0 ? 1 : -1));
+      }, { passive: true });
 
       // 支持鼠标与触屏自由拖动“进入门户”浮条，自动限制在可视区域内
       let dragState = null;
@@ -1329,6 +1626,14 @@
             } else {
               setScenicMode(false, true);
             }
+          }
+        } else if (document.body.classList.contains('is-scenic')) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goToStoryScene(storySceneIndex + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goToStoryScene(storySceneIndex - 1);
           }
         }
       });
@@ -1421,12 +1726,20 @@
       setScenicMode(true, false);
       setInterval(updateClocks, 1000);
 
+      // 首屏渲染完毕空闲后再静默预取第 1 幕，确保首屏加载速度不受影响
+      window.addEventListener('load', () => {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => loadSceneAsset(1), { timeout: 1500 });
+        } else {
+          setTimeout(() => loadSceneAsset(1), 800);
+        }
+      }, { once: true });
+
       // 极轻柔的鼠标视差微动（仅在桌面指针且未开启减弱动效时生效）
-      const backdrop = document.querySelector('.scenic-backdrop');
       const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         && window.matchMedia('(pointer: fine)').matches;
 
-      if (allowMotion && backdrop) {
+      if (allowMotion && scenicTrack) {
         let rafId = 0;
         let targetX = 0;
         let targetY = 0;
@@ -1436,8 +1749,8 @@
           targetY = (e.clientY / window.innerHeight - 0.5) * -10;
           if (!rafId) {
             rafId = requestAnimationFrame(() => {
-              backdrop.style.setProperty('--px', `${targetX.toFixed(1)}px`);
-              backdrop.style.setProperty('--py', `${targetY.toFixed(1)}px`);
+              scenicTrack.style.setProperty('--px', `${targetX.toFixed(1)}px`);
+              scenicTrack.style.setProperty('--py', `${targetY.toFixed(1)}px`);
               rafId = 0;
             });
           }

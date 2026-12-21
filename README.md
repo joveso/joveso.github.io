@@ -10,7 +10,7 @@ JoveSo is a static introduction and portal page for global market indices, publi
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root, then open [http://localhost:8000/](http://localhost:8000/).
 
-On a first visit, the page defaults to English in scenic panorama mode (`>>` in the top-left corner expands the draggable **Enter Portal** control). Inside the portal, you can switch languages from the top-right menu and your preference is saved in the browser. You can also append `?lang=en`, `?lang=zh`, `?lang=ja`, or `?lang=ko` to override the saved language for that visit.
+On a first visit, the page defaults to English in scenic panorama mode (`>>` in the top-left corner expands the draggable **Enter Portal** control). In scenic mode, swipe horizontally (or use the subtle edge arrows, bottom dots, or `ArrowLeft`/`ArrowRight` keys on desktop) to step through the wordless 6-scene coastal story; entering the portal resets the backdrop to the pristine initial landscape while remembering your story position. Inside the portal, you can switch languages from the top-right menu and your preference is saved in the browser. You can also append `?lang=en`, `?lang=zh`, `?lang=ja`, or `?lang=ko` to override the saved language for that visit.
 
 ## Pushing to GitHub
 
@@ -27,7 +27,7 @@ The last command should print `true`. If it returns `false`, switch to an accoun
 After committing the site files, push `main` to `origin` (or run only the final command if your commit is already ready):
 
 ```bash
-git add -- .nojekyll LICENSE index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
+git add -- .nojekyll LICENSE index.html style.css assets/ README.md README.zh-CN.md
 git diff --cached --name-status
 git commit -m "Update JoveSo Pages"
 git push -u origin main

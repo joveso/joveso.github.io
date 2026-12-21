@@ -10,7 +10,7 @@ JoveSo 是全球市场指数的静态介绍与门户页，发布地址为 [joves
 
 在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [http://localhost:8000/](http://localhost:8000/)。
 
-首次访问默认使用 English 并以赏景全景模式打开（左上角 `>>` 小按钮可展开并拖动 **Enter Portal** 入口）。进入门户后可在右上角切换语言，浏览器会记住选择；链接也支持 `?lang=en`、`?lang=zh`、`?lang=ja` 或 `?lang=ko` 在本次访问覆盖已保存的语言。
+首次访问默认使用 English 并以赏景全景模式打开（左上角 `>>` 小按钮可展开并拖动 **Enter Portal** 入口）。赏景模式下支持左右滑动（桌面端亦支持鼠标拖拽、触控板、方向键 `← / →`、边缘微显箭头与底部进度点）依次浏览 6 幕无文字海岛故事；进入门户后背景会切回第 0 幕纯净无人风景，并在返回赏景模式时恢复刚才停驻的幕次。进入门户后可在右上角切换语言，浏览器会记住选择；链接也支持 `?lang=en`、`?lang=zh`、`?lang=ja` 或 `?lang=ko` 在本次访问覆盖已保存的语言。
 
 ## 推送到 GitHub
 
@@ -27,7 +27,7 @@ gh api repos/joveso/joveso.github.io --jq '.permissions.push'
 提交站点文件后，将 `main` 推送到远端。若本地已有待发布的提交，可以直接执行最后一条命令。
 
 ```bash
-git add -- .nojekyll LICENSE index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
+git add -- .nojekyll LICENSE index.html style.css assets/ README.md README.zh-CN.md
 git diff --cached --name-status
 git commit -m "Update JoveSo Pages"
 git push -u origin main
