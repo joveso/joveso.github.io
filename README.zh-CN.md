@@ -27,7 +27,7 @@ gh api repos/joveso/joveso.github.io --jq '.permissions.push'
 提交站点文件后，将 `main` 推送到远端。若本地已有待发布的提交，可以直接执行最后一条命令。
 
 ```bash
-git add -- .nojekyll index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
+git add -- .nojekyll LICENSE index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
 git diff --cached --name-status
 git commit -m "Update JoveSo Pages"
 git push -u origin main
@@ -44,3 +44,7 @@ git push -u origin main
 | Folder | `/ (root)` |
 
 启用后，每次推送到 `main` 都会触发部署。到 [GitHub Actions](https://github.com/joveso/joveso.github.io/actions) 确认 Pages 工作流成功，再打开 [joveso.github.io](https://joveso.github.io/) 验证首页和背景图片。
+
+## 许可证
+
+本项目采用 **MIT + NO CLAUDE License (MITNC-1.0)**（`LicenseRef-MITNC-1.0`）许可协议，详见 [LICENSE](./LICENSE)。

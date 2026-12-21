@@ -27,7 +27,7 @@ The last command should print `true`. If it returns `false`, switch to an accoun
 After committing the site files, push `main` to `origin` (or run only the final command if your commit is already ready):
 
 ```bash
-git add -- .nojekyll index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
+git add -- .nojekyll LICENSE index.html style.css assets/coastal-meadow-island.jpg assets/coastal-meadow-island.webp README.md README.zh-CN.md
 git diff --cached --name-status
 git commit -m "Update JoveSo Pages"
 git push -u origin main
@@ -44,3 +44,7 @@ After the first push, sign in with an account that has repository admin access, 
 | Folder | `/ (root)` |
 
 Once enabled, every push to `main` triggers a GitHub Pages deployment. Confirm the workflow succeeds in [GitHub Actions](https://github.com/joveso/joveso.github.io/actions), then open [joveso.github.io](https://joveso.github.io/) to verify the page and background assets.
+
+## License
+
+This project is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** (`LicenseRef-MITNC-1.0`). See [LICENSE](./LICENSE) for the full text.
