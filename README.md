@@ -54,17 +54,18 @@ Open [joveso.github.io](https://joveso.github.io/) and swipe horizontally to mov
 | :---: | --- |
 | **0** | **Still Horizon** — Clear light-blue sky, sparkling sea, distant lighthouse island, and an untouched wildflower bluff. |
 | **1** | **Alone by the Sea** — She stands quietly on the grassy cliff, holding her straw hat and wildflowers, gazing toward the island. |
-| **2** | **First Greeting** — He steps onto the meadow path and pauses to meet her beneath the open coastal sky. |
-| **3** | **A Wildflower Shared** — Seated side by side in the grass, he offers her a tiny white meadow flower. |
-| **4** | **Warm Afternoon** — Soft golden light touches the horizon clouds as she leans peacefully onto his shoulder. |
-| **5** | **Setting Sail** — Standing hand in hand toward the lighthouse, they watch a white-sailed boat cross the turquoise water. |
-| **6** | **Life on the Island** — The foreground wildflower shore grows quiet and empty again; across the sea, the distant island glows with their wooden cabin, chimney smoke, pier, moored sailboat, clothesline, and the family of five—parents and their three children (eldest daughter in yellow flying a kite, middle son running toward the kite, and youngest daughter in soft pink beside her parents). |
+| **2** | **Approaching Footsteps** — He walks into view along the left wildflower slope as she gently turns her head with a warm smile. |
+| **3** | **First Greeting** — He steps closer and reaches out warmly as she turns to greet him beneath the open coastal sky. |
+| **4** | **A Wildflower Shared** — Seated side by side in the grass, he offers her a tiny white meadow flower. |
+| **5** | **Warm Afternoon** — Soft golden light touches the horizon clouds as she leans peacefully onto his shoulder. |
+| **6** | **Setting Sail** — Standing hand in hand toward the lighthouse, they watch a white-sailed boat cross the turquoise water. |
+| **7** | **Life on the Island** — The foreground wildflower shore grows quiet and empty again; across the sea, the distant island glows with their wooden cabin, chimney smoke, pier, moored sailboat, clothesline, and the family of five—parents and their three children (eldest daughter in yellow flying a kite, middle son running toward the kite, and youngest daughter in soft pink beside her parents). |
 
 ### How to Experience
 
 - **Mobile & Touch**: Swipe left/right across the panorama or tap the subtle dots at the bottom.
 - **Desktop**: Drag horizontally, swipe on a trackpad, press `←` / `→`, or use the soft edge arrows.
-- **One-Way Loop**: Advancing past the final frame returns gently to the still opening vista (`6 → 0`), while the opening frame stays anchored so the ending is never spoiled backward.
+- **One-Way Loop**: Advancing past the final frame returns gently to the still opening vista (`7 → 0`), while the opening frame stays anchored so the ending is never spoiled backward.
 - **Quiet Portal Access**: Tap the compact `>>` handle in the top-left corner whenever you wish to expand the draggable **Enter Portal** control (supporting English, Simplified Chinese, Japanese, and Korean).
 
 ---

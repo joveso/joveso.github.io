@@ -6,42 +6,42 @@ Provides an interactive, wordless 7-scene visual love story in scenic mode acros
 
 ## Requirements
 
-### Requirement: Seven-scene wordless coastal story progression
-系统 SHALL 提供七幕连续的赏景海岛画面（场景 `0` 至场景 `6`），全程锁定同一海岸眺望小岛的机位与手绘水彩视觉风格，且不显示任何故事文字：场景 `0` 复用无人海景，场景 `1` 至场景 `5` 依次呈现从独处到携手望向小岛的情感推进，场景 `6` 保持前景草坡留白，同时在远方小岛上展现一家五口（父母与三个孩子）共同生活的画面。
+### Requirement: Eight-scene wordless coastal story progression
+系统 SHALL 提供八幕连续的赏景海岛画面（场景 `0` 至场景 `7`），全程锁定同一海岸眺望小岛的机位与手绘水彩视觉风格，且不显示任何故事文字：场景 `0` 复用无人海景，场景 `1` 至场景 `6` 依次呈现从独望、男孩踏草走来回眸相逢到携手望向小岛的情感推进，场景 `7` 保持前景草坡留白并在远方小岛上展现一家五口（父母与三个孩子）共同生活的画面。
 
 #### Scenario: Initial load starts on Scene 0 without text overlays
 - **WHEN** 访客首次打开主页
 - **THEN** 赏景模式展示场景 `0`（无人海岸全景），且不渲染任何可见的故事字幕或旁白文本
 
 #### Scenario: Full seven-scene arc is reachable in order
-- **WHEN** 访客从场景 `0` 开始连续向前切换六次
-- **THEN** 赏景背景依次过渡至场景 `1`（女孩独自眺望海面）、场景 `2`（男孩走来并挥手打招呼）、场景 `3`（两人并肩坐着分享野花）、场景 `4`（暖阳午后依偎在一起）、场景 `5`（两人牵手站立，远处帆船驶向小岛），以及场景 `6`（前景草坡重新留白呼应场景 `0`，远方小岛呈现木屋、栈桥、帆船、晾衣绳以及一家五口——父母与穿黄裙放风筝的大女儿、朝风筝奔跑的二儿子、依偎在父母身旁穿浅粉裙的小女儿——共同生活在岛上）
+- **WHEN** 访客从场景 `0` 开始连续向前切换七次
+- **THEN** 赏景背景依次过渡至场景 `1`（女孩独自眺望海面）、场景 `2`（男孩从左侧草坡走来、女孩轻按草帽向左回眸微笑）、场景 `3`（男孩走近伸手打招呼、女孩摘帽转身相迎）、场景 `4`（两人并肩坐着分享野花）、场景 `5`（暖阳午后依偎在一起）、场景 `6`（两人牵手站立，远处帆船驶向小岛），以及场景 `7`（前景草坡重新留白呼应场景 `0`，远方小岛呈现木屋、栈桥、帆船、晾衣绳与一家五口共同生活的画面）
 
 ### Requirement: Sequential navigation with forward loop and opening guard
-The system SHALL block backward navigation past Scene `0` with subtle elastic edge resistance so visitors never wrap backward into Scene `6`, while allowing forward navigation from Scene `6` to wrap cleanly back to Scene `0`.
+系统 SHALL 在场景 `0` 拦截继续后退操作并给出轻微边缘弹性阻尼，防止访客倒退绕入终幕场景 `7`；同时在终幕场景 `7` 继续前进时平滑循环回到场景 `0`。
 
 #### Scenario: Retreating from Scene 0 does not wrap to Scene 6
-- **WHEN** the visitor is on Scene `0` and attempts to navigate backward (swipe right / previous or press `ArrowLeft`)
-- **THEN** the active scene remains at Scene `0` with subtle elastic resistance and does not wrap to Scene `6`
+- **WHEN** 访客位于场景 `0` 并尝试向后切换（右滑 / 上一幕按钮或按 `ArrowLeft`）
+- **THEN** 当前画面停留在场景 `0` 并触发轻微弹性阻尼，不会绕回终幕场景 `7`
 
 #### Scenario: Advancing from Scene 6 wraps back to Scene 0
-- **WHEN** the visitor is on Scene `6` and advances forward (swipe left / next, click the next button, horizontal trackpad scroll forward, or press `ArrowRight`)
-- **THEN** the active scene transitions cleanly back to Scene `0` and updates the active pagination dot to Scene `0`
+- **WHEN** 访客位于终幕场景 `7` 并向前切换（左滑 / 下一幕按钮、触控板横滑或按 `ArrowRight`）
+- **THEN** 当前画面平滑回到场景 `0` 并将底部活动圆点更新至场景 `0`
 
 #### Scenario: Edge controls reflect opening guard and forward cycle
-- **WHEN** the visitor is on Scene `0`
-- **THEN** the previous-scene control is disabled or hidden while the next-scene control remains active, and on Scene `6` both previous-scene and next-scene controls remain active so the visitor can return to Scene `0`
+- **WHEN** 访客位于场景 `0`
+- **THEN** 上一幕控制按钮保持禁用或隐藏而下一幕按钮可用；位于终幕场景 `7` 时上一幕与下一幕按钮均保持可用，便于继续循环返回场景 `0`
 
 ### Requirement: Cross-device wordless story controls
-The system SHALL support horizontal touch swipe on mobile, horizontal mouse drag, horizontal trackpad/wheel gesture, keyboard `ArrowLeft`/`ArrowRight`, and subtle hover-revealed edge buttons on desktop, alongside seven subtle bottom-center pagination dots on all viewports for direct scene selection.
+系统 SHALL 支持移动端水平触屏滑动、桌面端鼠标横向拖拽、触控板/滚轮横滑、键盘 `ArrowLeft`/`ArrowRight` 以及悬停微显的左右边缘按钮，并在所有视口底部居中提供八枚极轻分页圆点以直达任意一幕。
 
 #### Scenario: Direct navigation via pagination dots
-- **WHEN** the visitor activates the dot corresponding to Scene `4` via click, tap, or keyboard
-- **THEN** the scenic view transitions directly to Scene `4` and updates the active dot state
+- **WHEN** 访客通过点击、轻触或键盘激活场景 `4` 对应的分页圆点
+- **THEN** 赏景视图直接切换至场景 `4` 并更新对应活动圆点状态
 
 #### Scenario: Touch and keyboard navigation advance one scene per gesture
-- **WHEN** the visitor swipes horizontally past the gesture threshold or presses `ArrowRight` / `ArrowLeft` in scenic mode
-- **THEN** the story moves by exactly one scene in the corresponding direction
+- **WHEN** 访客在赏景模式下横向滑动超过手势阈值或按下 `ArrowRight` / `ArrowLeft`
+- **THEN** 故事按对应方向精确切换一幕
 
 ### Requirement: Interaction isolation with the scenic portal dock
 The system SHALL keep story navigation gestures cleanly isolated from the draggable, collapsible `#scenic-dock` (`>>` / `Enter Portal` / `<<`) controls.
@@ -70,20 +70,20 @@ The system SHALL display Scene `0` behind the portal interface whenever the visi
 - **THEN** scenic mode resumes at Scene `5` with its pagination indicator active
 
 ### Requirement: Dual-viewport framing, lazy loading, accessibility, and reduced motion
-The system SHALL keep characters and island landmarks framed across desktop (`16:9`) and portrait mobile (`390x844`) viewports, lazily load Scenes `1` through `6` (WebP + JPEG fallback), localize all ARIA labels across `en`, `zh`, `ja`, and `ko`, and simplify transitions under `prefers-reduced-motion: reduce`.
+系统 SHALL 在桌面端（`16:9`）与竖屏移动端（`390x844`）保持核心人物与海岛地标完整入框，对场景 `1` 至场景 `7` 采用按需懒加载（WebP 及 JPEG 回退），在 `en`、`zh`、`ja`、`ko` 四种语言下本地化全部 ARIA 标签，并在 `prefers-reduced-motion: reduce` 下简化转场动画。
 
 #### Scenario: Characters and landmarks remain visible on mobile portrait viewports
-- **WHEN** any story scene (`1` through `6`) is viewed at a `390x844` portrait mobile viewport
-- **THEN** the focal characters, foreground meadow, and island landmarks remain framed within the viewport without horizontal page overflow
+- **WHEN** 在 `390x844` 竖屏移动端视口下浏览任意故事场景（场景 `1` 至场景 `7`）
+- **THEN** 各幕焦点人物、前景草坡与海岛地标保持清晰入框（其中新增场景 `2` 在竖屏聚焦左侧缓步走来的男孩）且页面无横向溢出
 
 #### Scenario: Non-initial story assets are lazy-loaded
-- **WHEN** the page loads initially on Scene `0`
-- **THEN** only Scene `0` is eagerly loaded on first paint, and Scenes `1` through `6` load on demand (with adjacent scene prefetching after load/navigation) using WebP with JPEG fallback
+- **WHEN** 页面首次加载停留在场景 `0`
+- **THEN** 首屏仅加载场景 `0`，场景 `1` 至场景 `7` 均按需加载（并在加载/切幕后预取相邻幕次），优先加载 WebP 并提供 JPEG 回退
 
 #### Scenario: Story controls provide localized ARIA labels and keyboard access
-- **WHEN** the visitor switches the site language among English, Simplified Chinese, Japanese, and Korean
-- **THEN** all scenic navigation controls (previous/next buttons, 7 pagination dots, and region landmark) update their ARIA labels and tooltips to the selected language while remaining visually wordless
+- **WHEN** 访客在英文、简体中文、日文与韩文之间切换站点语言
+- **THEN** 全部赏景导航控件（上一幕/下一幕按钮、8 枚分页圆点与导航区域地标）均将 ARIA 标签与提示同步切换为所选语言，同时保持视觉无文字
 
 #### Scenario: Reduced-motion preference simplifies transitions
-- **WHEN** the browser reports `prefers-reduced-motion: reduce`
-- **THEN** scene changes avoid parallax and sweeping horizontal motion and switch via an immediate or gentle opacity cross-fade
+- **WHEN** 浏览器声明 `prefers-reduced-motion: reduce`
+- **THEN** 切幕避免视差与大幅横向位移，改用即时切换或柔和透明度淡入淡出

@@ -15,16 +15,17 @@
 <body class="is-scenic">
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
-  <!-- 全屏固定风景背景层：浅蓝晴空 · 碧海 · 绿岛 · 阳光草地（7 幕无文字海岛故事画卷） -->
+  <!-- 全屏固定风景背景层：浅蓝晴空 · 碧海 · 绿岛 · 阳光草地（8 幕无文字海岛故事画卷） -->
   <div class="scenic-stage" aria-hidden="true">
     <div class="scenic-track" id="scenic-track">
       <div class="scenic-slide is-active" data-scene="0" style="--pos-desktop: 56% 52%; --pos-mobile: 61% 52%;"></div>
       <div class="scenic-slide" data-scene="1" style="--pos-desktop: 56% 52%; --pos-mobile: 65% 52%;"></div>
-      <div class="scenic-slide" data-scene="2" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
-      <div class="scenic-slide" data-scene="3" style="--pos-desktop: 56% 52%; --pos-mobile: 63% 52%;"></div>
-      <div class="scenic-slide" data-scene="4" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
-      <div class="scenic-slide" data-scene="5" style="--pos-desktop: 56% 52%; --pos-mobile: 62% 52%;"></div>
-      <div class="scenic-slide" data-scene="6" style="--pos-desktop: 56% 52%; --pos-mobile: 88% 52%;"></div>
+      <div class="scenic-slide" data-scene="2" style="--pos-desktop: 56% 52%; --pos-mobile: 18% 52%;"></div>
+      <div class="scenic-slide" data-scene="3" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
+      <div class="scenic-slide" data-scene="4" style="--pos-desktop: 56% 52%; --pos-mobile: 63% 52%;"></div>
+      <div class="scenic-slide" data-scene="5" style="--pos-desktop: 56% 52%; --pos-mobile: 60% 52%;"></div>
+      <div class="scenic-slide" data-scene="6" style="--pos-desktop: 56% 52%; --pos-mobile: 62% 52%;"></div>
+      <div class="scenic-slide" data-scene="7" style="--pos-desktop: 56% 52%; --pos-mobile: 88% 52%;"></div>
     </div>
     <div class="scenic-veil"></div>
     <div class="sea-shimmer"></div>
@@ -54,13 +55,14 @@
     </button>
 
     <div class="story-dots" id="story-dots" role="tablist" aria-label="Story scenes" data-i18n-aria="storyDotsAria">
-      <button type="button" class="story-dot is-active" role="tab" aria-selected="true" data-scene-target="0" aria-label="Scene 1 of 7" title="Scene 1 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="1" aria-label="Scene 2 of 7" title="Scene 2 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="2" aria-label="Scene 3 of 7" title="Scene 3 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="3" aria-label="Scene 4 of 7" title="Scene 4 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="4" aria-label="Scene 5 of 7" title="Scene 5 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="5" aria-label="Scene 6 of 7" title="Scene 6 of 7"></button>
-      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="6" aria-label="Scene 7 of 7" title="Scene 7 of 7"></button>
+      <button type="button" class="story-dot is-active" role="tab" aria-selected="true" data-scene-target="0" aria-label="Scene 1 of 8" title="Scene 1 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="1" aria-label="Scene 2 of 8" title="Scene 2 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="2" aria-label="Scene 3 of 8" title="Scene 3 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="3" aria-label="Scene 4 of 8" title="Scene 4 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="4" aria-label="Scene 5 of 8" title="Scene 5 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="5" aria-label="Scene 6 of 8" title="Scene 6 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="6" aria-label="Scene 7 of 8" title="Scene 7 of 8"></button>
+      <button type="button" class="story-dot" role="tab" aria-selected="false" data-scene-target="7" aria-label="Scene 8 of 8" title="Scene 8 of 8"></button>
     </div>
   </div>
 
@@ -1212,7 +1214,7 @@
         });
       });
 
-      // 赏景模式 7 幕无文字海岛故事 + 左上角可拖动 & 可收起全景入口浮条
+      // 赏景模式 8 幕无文字海岛故事 + 左上角可拖动 & 可收起全景入口浮条
       const portalShell = document.getElementById('portal-shell');
       const skipLink = document.querySelector('.skip-link');
       const scenicToggle = document.getElementById('scenic-toggle');
@@ -1233,7 +1235,8 @@
         { webp: './assets/coastal-story-3.webp', jpg: './assets/coastal-story-3.jpg' },
         { webp: './assets/coastal-story-4.webp', jpg: './assets/coastal-story-4.jpg' },
         { webp: './assets/coastal-story-5.webp', jpg: './assets/coastal-story-5.jpg' },
-        { webp: './assets/coastal-story-6.webp', jpg: './assets/coastal-story-6.jpg' }
+        { webp: './assets/coastal-story-6.webp', jpg: './assets/coastal-story-6.jpg' },
+        { webp: './assets/coastal-story-7.webp', jpg: './assets/coastal-story-7.jpg' }
       ];
       const MAX_SCENE = sceneAssets.length - 1;
       const loadedScenes = new Set([0]);
