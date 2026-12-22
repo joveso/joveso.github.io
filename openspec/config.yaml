@@ -1,5 +1,11 @@
 schema: spec-driven
 
+context: |
+  Write all OpenSpec artifacts (proposal, specs, design, tasks) in Simplified Chinese.
+  Keep OpenSpec structural markers parseable by the CLI (such as `## ADDED Requirements`, `## MODIFIED Requirements`, `### Requirement:`, `#### Scenario:`, `- **WHEN**`, `- **THEN**`, and normative `SHALL`/`MUST` where validated), and preserve existing English requirement and scenario titles when modifying existing specs so archive matching succeeds.
+  Any change that affects externally visible presentation or cross-file synchronization constraints MUST define and sync specs into `openspec/specs/`; reserve `skip_specs: true` strictly for pure internal maintenance (such as refactors, typos, `.gitignore`, or helper scripts).
+  Leave previously archived changes under `openspec/changes/archive/` unchanged.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

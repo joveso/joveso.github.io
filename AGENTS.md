@@ -24,6 +24,8 @@ Verify changes manually in a browser. Check the layout and background at desktop
 
 Use short imperative commit subjects, following the history’s `Prepare JoveSo site for GitHub Pages`. In pull requests, describe the visible change and the checks you ran. Link a related issue when available and include screenshots for layout or styling changes.
 
+When developing features or documentation changes with OpenSpec, automatically run a local `git commit` for that change’s deliverables and archived OpenSpec artifacts after each change is completed and archived. Do not run `git push` automatically.
+
 Pushes to `main` trigger GitHub Pages. After merging, check the Pages run in GitHub Actions and verify the affected behavior at `https://joveso.github.io/`.
 
 ## Public Repository and Credentials

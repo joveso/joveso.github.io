@@ -4,7 +4,16 @@
   <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-> *A wordless coastal love story unfolding across seven sunlit frames at [joveso.github.io](https://joveso.github.io/).*
+> *A coastal love story at [joveso.github.io](https://joveso.github.io/).*
+
+<p align="center">
+  <img src="./assets/lighthouse-promise-preview.webp" alt="Promise of the Lighthouse and Sea Breeze — animated story preview" width="720" />
+</p>
+
+<p align="center">
+  <a href="https://joveso.github.io/assets/lighthouse-promise-preview.mp4">Watch HD MP4 (960×540)</a> ·
+  <a href="./assets/lighthouse-promise-preview.mp4">Repository MP4</a>
+</p>
 
 ---
 
@@ -37,7 +46,7 @@
 
 ---
 
-## Seven Silent Frames
+## Frames
 
 Open [joveso.github.io](https://joveso.github.io/) and swipe horizontally to move gently through the story—no subtitles, no dialogue, only wind, light, and distance:
 
@@ -49,7 +58,7 @@ Open [joveso.github.io](https://joveso.github.io/) and swipe horizontally to mov
 | **3** | **A Wildflower Shared** — Seated side by side in the grass, he offers her a tiny white meadow flower. |
 | **4** | **Warm Afternoon** — Soft golden light touches the horizon clouds as she leans peacefully onto his shoulder. |
 | **5** | **Setting Sail** — Standing hand in hand toward the lighthouse, they watch a white-sailed boat cross the turquoise water. |
-| **6** | **Life on the Island** — The foreground wildflower shore grows quiet and empty again; across the sea, the distant island glows with their wooden cabin, chimney smoke, pier, moored sailboat, clothesline, and all three of them together as their child flies a kite in the breeze. |
+| **6** | **Life on the Island** — The foreground wildflower shore grows quiet and empty again; across the sea, the distant island glows with their wooden cabin, chimney smoke, pier, moored sailboat, clothesline, and the family of five—parents and their three children (eldest daughter in yellow flying a kite, middle son running toward the kite, and youngest daughter in soft pink beside her parents). |
 
 ### How to Experience
 

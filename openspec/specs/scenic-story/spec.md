@@ -7,15 +7,15 @@ Provides an interactive, wordless 7-scene visual love story in scenic mode acros
 ## Requirements
 
 ### Requirement: Seven-scene wordless coastal story progression
-The system SHALL provide seven sequential scenic frames (`0` through `6`) locked to the same coastal-island shore camera and painterly visuals with zero visible story text: Scene `0` reuses the uninhabited vista, Scenes `1` through `5` progress from solitude to departure toward the island, and Scene `6` leaves the foreground shore empty while depicting all three family members living on the distant island.
+系统 SHALL 提供七幕连续的赏景海岛画面（场景 `0` 至场景 `6`），全程锁定同一海岸眺望小岛的机位与手绘水彩视觉风格，且不显示任何故事文字：场景 `0` 复用无人海景，场景 `1` 至场景 `5` 依次呈现从独处到携手望向小岛的情感推进，场景 `6` 保持前景草坡留白，同时在远方小岛上展现一家五口（父母与三个孩子）共同生活的画面。
 
 #### Scenario: Initial load starts on Scene 0 without text overlays
-- **WHEN** a visitor opens the homepage for the first time
-- **THEN** scenic mode displays Scene `0` (the uninhabited coastal panorama) and renders no visible story captions or subtitle text
+- **WHEN** 访客首次打开主页
+- **THEN** 赏景模式展示场景 `0`（无人海岸全景），且不渲染任何可见的故事字幕或旁白文本
 
 #### Scenario: Full seven-scene arc is reachable in order
-- **WHEN** a visitor advances one scene at a time from Scene `0` six times
-- **THEN** the scenic backdrop transitions sequentially through Scene `1` (girl alone gazing at the sea), Scene `2` (boy arriving and waving hello), Scene `3` (sitting side-by-side sharing a wildflower), Scene `4` (leaning together in warm afternoon light), Scene `5` (standing hand-in-hand as a boat sails toward the island), and Scene `6` (empty foreground shore echoing Scene `0`, with the distant island displaying the wooden cabin, pier, sailboat, clothesline, and all three figures—couple and kite-flying child—living on the island)
+- **WHEN** 访客从场景 `0` 开始连续向前切换六次
+- **THEN** 赏景背景依次过渡至场景 `1`（女孩独自眺望海面）、场景 `2`（男孩走来并挥手打招呼）、场景 `3`（两人并肩坐着分享野花）、场景 `4`（暖阳午后依偎在一起）、场景 `5`（两人牵手站立，远处帆船驶向小岛），以及场景 `6`（前景草坡重新留白呼应场景 `0`，远方小岛呈现木屋、栈桥、帆船、晾衣绳以及一家五口——父母与穿黄裙放风筝的大女儿、朝风筝奔跑的二儿子、依偎在父母身旁穿浅粉裙的小女儿——共同生活在岛上）
 
 ### Requirement: Sequential navigation with forward loop and opening guard
 The system SHALL block backward navigation past Scene `0` with subtle elastic edge resistance so visitors never wrap backward into Scene `6`, while allowing forward navigation from Scene `6` to wrap cleanly back to Scene `0`.

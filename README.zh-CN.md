@@ -4,7 +4,16 @@
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-> *一段藏在七幕晴空海岛画卷里的无声爱情故事 · 在线欣赏：[joveso.github.io](https://joveso.github.io/)*
+> *海岸边里的爱情故事 · 在线欣赏：[joveso.github.io](https://joveso.github.io/)*
+
+<p align="center">
+  <img src="./assets/lighthouse-promise-preview.webp" alt="灯塔与海风的约定 — 动态画卷预览" width="720" />
+</p>
+
+<p align="center">
+  <a href="https://joveso.github.io/assets/lighthouse-promise-preview.mp4">在线观看高清 MP4（960×540）</a> ·
+  <a href="./assets/lighthouse-promise-preview.mp4">仓库 MP4 文件</a>
+</p>
 
 ---
 
@@ -37,7 +46,7 @@
 
 ---
 
-## 七幕无声画卷
+## 画卷
 
 打开 [joveso.github.io](https://joveso.github.io/) 即可直接置身全景海岛，左右滑动翻阅七幕无文字绘本，用距离、光影与海风读完整个故事：
 
@@ -49,7 +58,7 @@
 | **3** | **并肩递花** — 两人在小白花草地上并肩而坐，男孩轻轻递上一枝野花。 |
 | **4** | **午后相依** — 淡金暖光轻洒云端与海面，她安心地把头靠在他的肩上。 |
 | **5** | **牵手启帆** — 两人起身手拉手面向灯塔海岛，远方海面一叶白帆驶向岛屿。 |
-| **6** | **彼岸成家** — 岸边野花草坡重新归于空寂（与第 0 幕遥相呼应）；隔海望去，远处小岛亮起暖木炊烟小屋、花篱晾衣绳、木栈桥与泊船，一家三口正在岛上相伴生活，穿黄裙的小女孩迎风放起风筝。 |
+| **6** | **彼岸成家** — 岸边野花草坡重新归于空寂（与第 0 幕遥相呼应）；隔海望去，远处小岛亮起暖木炊烟小屋、花篱晾衣绳、木栈桥与泊船，一家五口正在岛上相伴生活——父母身旁依偎着穿浅粉裙的小女儿，二儿子在草坡上欢快奔跑，穿明黄裙的大女儿迎风放起风筝。 |
 
 ### 浏览方式
 
