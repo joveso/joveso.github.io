@@ -1,49 +1,70 @@
-# JoveSo · GitHub Pages
+# 灯塔与海风的约定
 
 <p>
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-JoveSo 是全球市场指数的静态介绍与门户页，发布地址为 [joveso.github.io](https://joveso.github.io/)，对应仓库是 [joveso/joveso.github.io](https://github.com/joveso/joveso.github.io)。首页是 `index.html`，样式和图片使用相对路径。`.nojekyll` 让 GitHub Pages 直接发布静态文件。
+> *一段藏在七幕晴空海岛画卷里的无声爱情故事 · 在线欣赏：[joveso.github.io](https://joveso.github.io/)*
 
-## 本地预览
+---
 
-在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [http://localhost:8000/](http://localhost:8000/)。
+## 序诗
 
-首次访问默认使用 English 并以赏景全景模式打开（左上角 `>>` 小按钮可展开并拖动 **Enter Portal** 入口）。赏景模式下支持左右滑动（桌面端亦支持鼠标拖拽、触控板、方向键 `← / →`、边缘微显箭头与底部进度点）依次浏览 6 幕无文字海岛故事；进入门户后背景会切回第 0 幕纯净无人风景，并在返回赏景模式时恢复刚才停驻的幕次。进入门户后可在右上角切换语言，浏览器会记住选择；链接也支持 `?lang=en`、`?lang=zh`、`?lang=ja` 或 `?lang=ko` 在本次访问覆盖已保存的语言。
+*在一切故事开始之前，*<br>
+*只有浅蓝的天幕、微光起伏的大海，*<br>
+*远方松林尽头安静伫立的白色灯塔，*<br>
+*和悬崖草坡上随风摇曳的小白花。*
 
-## 推送到 GitHub
+*她一个人来到海风吹拂的草岸，*<br>
+*轻按草帽，手握花束，望向海的彼端；*<br>
+*直到另一串脚步停在花坡转角，*<br>
+*一声轻柔的问候，让晴空有了回音。*
 
-`origin` 使用 HTTPS。使用 [GitHub CLI](https://cli.github.com/) 登录具有仓库写权限的账号，例如仓库所有者 `joveso`。在浏览器完成授权后，GitHub CLI 可为 Git 提供凭据，无需配置 SSH 或手动创建个人访问令牌。[GitHub CLI 登录文档](https://cli.github.com/manual/gh_auth_login) · [Git 凭据配置文档](https://cli.github.com/manual/gh_auth_setup-git)
+*他们在小白花间并肩坐下，*<br>
+*一枝刚摘下的野花，换来眼角微扬的笑意；*<br>
+*午后的云边渐渐染上淡金暖光，*<br>
+*她轻轻把头靠上他安静的肩头。*
 
-```bash
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git --hostname github.com
-gh api repos/joveso/joveso.github.io --jq '.permissions.push'
-```
+*后来他们起身牵起彼此的手，*<br>
+*目送一叶白帆划开碧海，驶向那座远望已久的岛；*<br>
+*原来隔海凝望过的远方，*<br>
+*终会在并肩渡海之后，长成温暖的家——*
 
-最后一条命令应输出 `true`。如果是 `false`，请切换到有写权限的账号，或请仓库所有者邀请当前账号加入仓库并接受邀请。[GitHub 仓库协作者文档](https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
+*海湾边升起炊烟的小木屋，*<br>
+*木栈桥旁静静泊着的白帆船，*<br>
+*松林下迎风轻摆的衣裳，*<br>
+*和一只随海风升上晴空的小小风筝。*
 
-提交站点文件后，将 `main` 推送到远端。若本地已有待发布的提交，可以直接执行最后一条命令。
+---
 
-```bash
-git add -- .nojekyll LICENSE index.html style.css assets/ README.md README.zh-CN.md
-git diff --cached --name-status
-git commit -m "Update JoveSo Pages"
-git push -u origin main
-```
+## 七幕无声画卷
 
-## 启用 GitHub Pages
+打开 [joveso.github.io](https://joveso.github.io/) 即可直接置身全景海岛，左右滑动翻阅七幕无文字绘本，用距离、光影与海风读完整个故事：
 
-首次推送后，使用有仓库管理权限的账号打开 [Settings → Pages](https://github.com/joveso/joveso.github.io/settings/pages)，在 **Build and deployment** 下保存以下设置。[GitHub Pages 发布源文档](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+| 幕次 | 画面意境 |
+| :---: | --- |
+| **0** | **晴空静景** — 澄澈浅蓝天空、波光海面、远方灯塔海岛与无人野花草坡。 |
+| **1** | **独望远海** — 女孩独自站在草坡上，按住草帽、手握小白花，静静眺望远方海岛。 |
+| **2** | **初遇问候** — 男孩走上花坡与她相遇打招呼，海风里有了第一缕温柔交集。 |
+| **3** | **并肩递花** — 两人在小白花草地上并肩而坐，男孩轻轻递上一枝野花。 |
+| **4** | **午后相依** — 淡金暖光轻洒云端与海面，她安心地把头靠在他的肩上。 |
+| **5** | **牵手启帆** — 两人起身手拉手面向灯塔海岛，远方海面一叶白帆驶向岛屿。 |
+| **6** | **彼岸成家** — 岸边野花草坡重新归于空寂（与第 0 幕遥相呼应）；隔海望去，远处小岛亮起暖木炊烟小屋、花篱晾衣绳、木栈桥与泊船，一家三口正在岛上相伴生活，穿黄裙的小女孩迎风放起风筝。 |
 
-| 设置 | 值 |
-| --- | --- |
-| Source | Deploy from a branch |
-| Branch | `main` |
-| Folder | `/ (root)` |
+### 浏览方式
 
-启用后，每次推送到 `main` 都会触发部署。到 [GitHub Actions](https://github.com/joveso/joveso.github.io/actions) 确认 Pages 工作流成功，再打开 [joveso.github.io](https://joveso.github.io/) 验证首页和背景图片。
+- **手机与触屏**：在全景画面上左右滑动，或轻点底部极轻的进度圆点切换幕次。
+- **电脑端**：支持鼠标横向拖拽、触控板双指横滑、键盘 `←` / `→` 方向键，以及悬停微显的左右箭头。
+- **单向余韵循环**：滑到第 6 幕后继续前进可平滑回到第 0 幕纯净静景（`6 → 0`）；在第 0 幕后退不会绕回结局，完整保留故事顺序。
+- **轻盈门户入口**：点击左上角极简 `>>` 小圆钮可展开并拖动 **Enter Portal** 入口（门户内支持英文、简体中文、日文、韩文四语切换）。
+
+---
+
+## 本地预览与发布手册
+
+关于本地静态服务器预览、GitHub CLI 登录配置、代码推送及 GitHub Pages 部署步骤，已拆分至独立操作手册：
+
+- **[本地预览与 GitHub Pages 发布操作手册](./docs/publishing.zh-CN.md)**（[English Guide](./docs/publishing.md)）
 
 ## 许可证
 
