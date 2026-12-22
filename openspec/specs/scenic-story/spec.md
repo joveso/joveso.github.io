@@ -17,20 +17,20 @@ Provides an interactive, wordless 7-scene visual love story in scenic mode acros
 - **WHEN** 访客从场景 `0` 开始连续向前切换七次
 - **THEN** 赏景背景依次过渡至场景 `1`（女孩独自眺望海面）、场景 `2`（男孩从左侧草坡走来、女孩轻按草帽向左回眸微笑）、场景 `3`（男孩走近伸手打招呼、女孩摘帽转身相迎）、场景 `4`（两人并肩坐着分享野花）、场景 `5`（暖阳午后依偎在一起）、场景 `6`（两人牵手站立，远处帆船驶向小岛），以及场景 `7`（前景草坡重新留白呼应场景 `0`，远方小岛呈现木屋、栈桥、帆船、晾衣绳与一家五口共同生活的画面）
 
-### Requirement: Sequential navigation with forward loop and opening guard
-系统 SHALL 在场景 `0` 拦截继续后退操作并给出轻微边缘弹性阻尼，防止访客倒退绕入终幕场景 `7`；同时在终幕场景 `7` 继续前进时平滑循环回到场景 `0`。
+### Requirement: Sequential bounded navigation without wrap-around
+系统 SHALL 在首幕场景 `0` 拦截继续后退操作，并在终幕场景 `7` 拦截继续前进操作（均提供轻微边缘弹性阻尼且绝不循环绕回），同时在终幕场景 `7` 保持向后返回场景 `6` 与底部圆点直达能力可用。
 
 #### Scenario: Retreating from Scene 0 does not wrap to Scene 6
-- **WHEN** 访客位于场景 `0` 并尝试向后切换（右滑 / 上一幕按钮或按 `ArrowLeft`）
+- **WHEN** 访客位于场景 `0` 并尝试向后切换（上一幕手势 / 按钮、触控板反向横滑或按 `ArrowLeft`）
 - **THEN** 当前画面停留在场景 `0` 并触发轻微弹性阻尼，不会绕回终幕场景 `7`
 
 #### Scenario: Advancing from Scene 6 wraps back to Scene 0
-- **WHEN** 访客位于终幕场景 `7` 并向前切换（左滑 / 下一幕按钮、触控板横滑或按 `ArrowRight`）
-- **THEN** 当前画面平滑回到场景 `0` 并将底部活动圆点更新至场景 `0`
+- **WHEN** 访客位于终幕场景 `7`（`assets/coastal-story-7.jpg`）并尝试继续向前切换（前向滑动、触控板前向横滑或按 `ArrowRight`）
+- **THEN** 当前画面停留在场景 `7` 并触发轻微弹性阻尼，不会预览或回到场景 `0`（`assets/coastal-meadow-island.jpg`）；而向后切换可正常回到场景 `6`（`assets/coastal-story-6.jpg`）
 
 #### Scenario: Edge controls reflect opening guard and forward cycle
-- **WHEN** 访客位于场景 `0`
-- **THEN** 上一幕控制按钮保持禁用或隐藏而下一幕按钮可用；位于终幕场景 `7` 时上一幕与下一幕按钮均保持可用，便于继续循环返回场景 `0`
+- **WHEN** 访客位于场景 `0` 或终幕场景 `7`
+- **THEN** 场景 `0` 隐藏并禁用上一幕按钮而下一幕按钮可用；终幕场景 `7` 隐藏并禁用下一幕按钮而上一幕按钮保持可用，便于返回场景 `6`
 
 ### Requirement: Cross-device wordless story controls
 系统 SHALL 支持移动端水平触屏滑动、桌面端鼠标横向拖拽、触控板/滚轮横滑、键盘 `ArrowLeft`/`ArrowRight` 以及悬停微显的左右边缘按钮，并在所有视口底部居中提供八枚极轻分页圆点以直达任意一幕。

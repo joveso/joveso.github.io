@@ -20,7 +20,7 @@ Then open [http://localhost:8000/](http://localhost:8000/) in a browser.
 
 ### Verifying Behavior
 
-- **Scenic Story Mode**: On a fresh visit, the page defaults to English in full-bleed scenic panorama mode on Scene `0`. Swipe horizontally (or use `<` / `>`, bottom dots, or `ArrowLeft` / `ArrowRight`) across Scenes `0` through `7`. Advancing past Scene `7` wraps cleanly to Scene `0`, while retreating from Scene `0` stays clamped.
+- **Scenic Story Mode**: On a fresh visit, the page defaults to English in full-bleed scenic panorama mode on Scene `0`. Swipe horizontally (or use `<` / `>`, bottom dots, or `ArrowLeft` / `ArrowRight`) across Scenes `0` through `7`. Both Scene `0` backward and Scene `7` forward stay clamped with subtle elastic resistance without wrapping around, while stepping backward from Scene `7` returns cleanly to Scene `6`.
 - **Portal Dock & Backdrop Reset**: Expand the top-left `>>` button to reveal the draggable **Enter Portal** control. Entering the portal resets the backdrop behind the glass cards to Scene `0`; returning to scenic mode restores the visitor's last story scene.
 - **Language Persistence & URL Override**: Inside the portal, switch languages from the top-right menu (`English`, `简体中文`, `日本語`, `한국어`) and reload to confirm `localStorage` persistence. Append `?lang=en`, `?lang=zh`, `?lang=ja`, or `?lang=ko` to override the saved preference for that visit.
 

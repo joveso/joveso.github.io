@@ -65,7 +65,7 @@ Open [joveso.github.io](https://joveso.github.io/) and swipe horizontally to mov
 
 - **Mobile & Touch**: Swipe left/right across the panorama or tap the subtle dots at the bottom.
 - **Desktop**: Drag horizontally, swipe on a trackpad, press `←` / `→`, or use the soft edge arrows.
-- **One-Way Loop**: Advancing past the final frame returns gently to the still opening vista (`7 → 0`), while the opening frame stays anchored so the ending is never spoiled backward.
+- **Bounded Story Arc**: Both the opening frame (`0`) and final frame (`7`) stop with subtle elastic resistance without wrapping around; from Frame `7` you can step back to Frame `6` or tap any pagination dot to revisit earlier scenes.
 - **Quiet Portal Access**: Tap the compact `>>` handle in the top-left corner whenever you wish to expand the draggable **Enter Portal** control (supporting English, Simplified Chinese, Japanese, and Korean).
 
 ---

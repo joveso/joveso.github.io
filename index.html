@@ -1279,10 +1279,11 @@
 
       function syncStoryControls() {
         const atStart = storySceneIndex <= 0;
+        const atEnd = storySceneIndex >= MAX_SCENE;
         storyPrevBtn.hidden = atStart;
         storyPrevBtn.disabled = atStart;
-        storyNextBtn.hidden = false;
-        storyNextBtn.disabled = false;
+        storyNextBtn.hidden = atEnd;
+        storyNextBtn.disabled = atEnd;
         storyDots.forEach((dot, idx) => {
           const active = idx === storySceneIndex;
           dot.classList.toggle('is-active', active);
@@ -1318,9 +1319,12 @@
           triggerBoundaryBounce(-1);
           return;
         }
-        const resolvedIndex = targetIndex > MAX_SCENE ? 0 : targetIndex;
-        if (resolvedIndex === storySceneIndex && renderedSceneIndex === resolvedIndex) return;
-        storySceneIndex = resolvedIndex;
+        if (targetIndex > MAX_SCENE) {
+          triggerBoundaryBounce(1);
+          return;
+        }
+        if (targetIndex === storySceneIndex && renderedSceneIndex === targetIndex) return;
+        storySceneIndex = targetIndex;
         renderBackdropScene(storySceneIndex);
         syncStoryControls();
         prefetchAdjacentScenes(storySceneIndex);
@@ -1481,8 +1485,8 @@
 
         storySwipe.dx = dx;
         const direction = dx < 0 ? 1 : -1;
-        const candidate = direction > 0 && storySceneIndex === MAX_SCENE ? 0 : storySceneIndex + direction;
-        const atBoundary = candidate < 0;
+        const candidate = storySceneIndex + direction;
+        const atBoundary = candidate < 0 || candidate > MAX_SCENE;
 
         if (atBoundary) {
           const damped = Math.max(-28, Math.min(28, dx * 0.22));
@@ -1532,12 +1536,15 @@
         const velocity = Math.abs(swipe.dx) / elapsed;
         const committed = Math.abs(swipe.dx) >= 48 || (Math.abs(swipe.dx) >= 26 && velocity >= 0.35);
         const direction = swipe.dx < 0 ? 1 : -1;
-        const target = direction > 0 && storySceneIndex === MAX_SCENE ? 0 : storySceneIndex + direction;
+        const target = storySceneIndex + direction;
 
         if (committed && target >= 0 && target <= MAX_SCENE) {
           goToStoryScene(target);
         } else {
           renderBackdropScene(storySceneIndex);
+          if (committed && (target < 0 || target > MAX_SCENE)) {
+            triggerBoundaryBounce(direction);
+          }
         }
       }
 
